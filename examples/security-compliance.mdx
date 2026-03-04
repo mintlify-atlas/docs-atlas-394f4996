@@ -1,0 +1,199 @@
+---
+title: Security & Compliance Documentation
+description: Meeting regulatory requirements and generating compliance artifacts with ArcKit
+---
+
+Learn how ArcKit accelerates security architecture and compliance documentation for regulated environments including government, healthcare, and financial services.
+
+## When to Use This Approach
+
+Use ArcKit for security and compliance when you need to:
+
+- Meet UK government security classifications (OFFICIAL, SECRET)
+- Achieve GDPR, UK GDPR, or DPA 2018 compliance
+- Comply with sector regulations (NHS Data Security and Protection Toolkit, FCA)
+- Generate compliance artifacts for audit and certification
+- Document security controls and threat models
+- Create DPIAs (Data Protection Impact Assessments)
+- Map controls to frameworks (ISO 27001, NIST, CIS)
+
+## Relevant Commands
+
+```bash
+# Initialise secure project
+arckit init --classification official
+
+# Generate security architecture
+arckit.security --classification official-sensitive
+
+# Compliance documentation
+arckit.compliance --standards gdpr,iso27001
+
+# Threat modeling
+arckit.threats
+
+# Data protection impact assessment
+arckit.dpia
+
+# Risk register with security focus
+arckit.risks --focus security
+
+# Generate control mapping
+arckit.controls --framework nist-csf
+```
+
+## Example Walkthrough: NHS Appointment System
+
+**Reference project**: [arckit-test-project-v7-nhs-appointment](https://github.com/tractorjuice/arckit-test-project-v7-nhs-appointment)
+
+Demonstrates comprehensive security and compliance documentation for a health data platform.
+
+### Step 1: Data Classification
+
+ArcKit identified and classified data types:
+- Personal identifiable information (PII): Names, NHS numbers, contact details
+- Special category data: Health records, appointment reasons
+- Technical data: Audit logs, system metadata
+
+### Step 2: Threat Modeling
+
+Generated STRIDE-based threat model covering:
+- Spoofing: Patient identity verification controls
+- Tampering: Appointment record integrity protection
+- Repudiation: Audit logging for all actions
+- Information Disclosure: Encryption and access controls
+- Denial of Service: Rate limiting and availability design
+- Elevation of Privilege: Role-based access enforcement
+
+### Step 3: Security Controls
+
+Documented controls aligned to NHS DSPT (Data Security and Protection Toolkit):
+- Authentication: NHS Identity integration, MFA for staff
+- Authorisation: Role-based access, principle of least privilege
+- Encryption: TLS 1.3 in transit, AES-256 at rest
+- Audit: Comprehensive logging with tamper protection
+- Network: Segmentation, firewall rules, DDoS protection
+
+### Step 4: GDPR Compliance
+
+ArcKit generated GDPR compliance documentation:
+- Lawful basis: Article 6(1)(e) public task + Article 9(2)(h) health data
+- Data minimisation: Only collect appointment-relevant information
+- Purpose limitation: Data used solely for appointment booking
+- Retention: Appointment data deleted after retention period
+- Data subject rights: Access, rectification, erasure procedures
+- DPIA: Comprehensive impact assessment for health data processing
+
+### Step 5: Control Mapping
+
+Mapped controls to multiple frameworks:
+- NHS DSPT: All 10 data security standards
+- ISO 27001:2022: Annex A controls
+- NIST Cybersecurity Framework: Identify, Protect, Detect, Respond, Recover
+- CIS Controls: Critical Security Controls v8
+
+## Key Artifacts Generated
+
+<CardGroup cols={2}>
+  <Card title="Security Architecture" icon="shield-halved">
+    Network diagrams, zone segmentation, security boundaries
+  </Card>
+  
+  <Card title="Threat Model" icon="bug">
+    STRIDE analysis, attack trees, mitigation controls
+  </Card>
+  
+  <Card title="DPIA" icon="clipboard-question">
+    Data Protection Impact Assessment for GDPR
+  </Card>
+  
+  <Card title="Control Mapping" icon="diagram-venn">
+    Requirements mapped to implemented controls
+  </Card>
+  
+  <Card title="Risk Register" icon="triangle-exclamation">
+    Security risks with likelihood, impact, mitigations
+  </Card>
+  
+  <Card title="Compliance Evidence" icon="certificate">
+    Audit-ready documentation for certifications
+  </Card>
+</CardGroup>
+
+## Compliance Frameworks Supported
+
+<AccordionGroup>
+  <Accordion title="UK GDPR / DPA 2018">
+    ArcKit generates comprehensive GDPR documentation including lawful basis, data flows, retention schedules, data subject rights procedures, and DPIA content aligned with ICO guidance.
+  </Accordion>
+  
+  <Accordion title="Government Security Classifications">
+    Documents security controls for OFFICIAL, OFFICIAL-SENSITIVE, and SECRET data. Includes network segmentation, access controls, encryption standards, and personnel security.
+  </Accordion>
+  
+  <Accordion title="NHS Data Security and Protection Toolkit">
+    Maps controls to all 10 DSPT standards covering organisational, technical, and process requirements for NHS data handling.
+  </Accordion>
+  
+  <Accordion title="ISO/IEC 27001:2022">
+    Generates control documentation aligned to Annex A controls, supporting ISMS development and certification audit evidence.
+  </Accordion>
+  
+  <Accordion title="NIST Cybersecurity Framework">
+    Documents controls across Identify, Protect, Detect, Respond, and Recover functions with implementation guidance.
+  </Accordion>
+  
+  <Accordion title="CIS Critical Security Controls v8">
+    Maps technical controls to CIS Controls, prioritising implementation groups based on risk profile.
+  </Accordion>
+  
+  <Accordion title="Cyber Essentials / Cyber Essentials Plus">
+    Generates evidence for UK government baseline security certification covering firewalls, secure configuration, access control, malware protection, and patch management.
+  </Accordion>
+</AccordionGroup>
+
+## Best Practices
+
+### Security-First Design
+
+Run `arckit.security` early in design phase. Retrofitting security controls is expensive and risky. ArcKit embeds security architecture from the start.
+
+### Threat-Informed Architecture
+
+Use `arckit.threats` to identify attack vectors before building. The threat model directly informs architectural decisions and control selection.
+
+### Compliance by Design
+
+Don't treat compliance as documentation burden at the end. Use `arckit.compliance` throughout development to ensure controls are built in, not bolted on.
+
+### Data Flow Mapping
+
+For GDPR and data protection, comprehensive data flow diagrams are essential. ArcKit documents where personal data enters, how it flows, where it's stored, and when it's deleted.
+
+### Control Verification
+
+Generated control mappings must be verified during implementation. Use ArcKit documentation as the blueprint, then evidence actual implementation for audit.
+
+### Living Documentation
+
+Security and compliance documentation must evolve with the system. Re-run ArcKit commands as architecture changes to keep documentation current.
+
+## Related Examples
+
+<CardGroup cols={2}>
+  <Card title="NHS Appointment Booking" icon="hospital" href="/examples/nhs-appointment">
+    Health data security and NHS DSPT compliance
+  </Card>
+  
+  <Card title="HMRC Tax Assistant" icon="comments" href="/examples/hmrc-chatbot">
+    Tax data protection and GDPR compliance
+  </Card>
+  
+  <Card title="Cabinet Office GenAI" icon="brain" href="/examples/cabinet-office-genai">
+    OFFICIAL data security for government AI
+  </Card>
+  
+  <Card title="Patent Application System" icon="file-contract" href="/examples/patent-system">
+    IP confidentiality and document security
+  </Card>
+</CardGroup>

@@ -1,0 +1,88 @@
+---
+title: NHS Appointment Booking System
+description: Digital health platform with NHS Spine integration and GDPR compliance
+---
+
+A comprehensive example demonstrating how ArcKit documents a patient-facing booking service that integrates with national health infrastructure.
+
+## Project Overview
+
+This example showcases architecture documentation for a digital appointment booking platform that connects citizens with NHS services whilst maintaining strict data protection standards.
+
+**View the complete project**: [arckit-test-project-v7-nhs-appointment](https://github.com/tractorjuice/arckit-test-project-v7-nhs-appointment)
+
+## Key Features Documented
+
+- NHS Spine integration patterns (PDS, SDS, e-Referrals)
+- GDPR compliance controls and data minimisation
+- Patient identity verification workflows
+- Clinical safety case templates (DCB0129/0160)
+- IG Toolkit alignment and audit trails
+
+## Generated Artifacts
+
+ArcKit produced comprehensive documentation including:
+
+- C4 context, container, and component diagrams
+- Data flow diagrams showing PII handling
+- Integration architecture with NHS APIs
+- Risk register covering clinical and information governance
+- DPIA (Data Protection Impact Assessment) content
+- Deployment view with environment separation
+
+## Commands Used
+
+```bash
+# Initialise project
+arckit init
+
+# Generate core architecture
+arckit.design
+
+# Add compliance mapping
+arckit.compliance
+
+# Create detailed component views
+arckit.components
+
+# Generate risk assessment
+arckit.risks
+```
+
+## When to Use This Pattern
+
+Reference this example when designing systems that:
+
+- Integrate with NHS national infrastructure
+- Process health or care data under UK GDPR
+- Require clinical safety documentation
+- Need patient-facing digital services
+- Must meet NHS Digital standards
+
+## Key Learnings
+
+<AccordionGroup>
+  <Accordion title="Integration Complexity">
+    NHS Spine services (PDS, SDS, Spine Core) require careful authentication flows and error handling. ArcKit captured retry logic, circuit breakers, and fallback strategies.
+  </Accordion>
+  
+  <Accordion title="Compliance Documentation">
+    Health data demands extensive compliance artifacts. ArcKit generated DPIA content, consent management patterns, and audit logging requirements aligned with ICO guidance.
+  </Accordion>
+  
+  <Accordion title="Clinical Safety">
+    The design review identified DCB0129/0160 requirements early, ensuring hazard logs and safety cases were scoped into the architecture.
+  </Accordion>
+</AccordionGroup>
+
+## Related Examples
+
+<CardGroup cols={2}>
+  <Card title="Doctors Appointment System" icon="stethoscope" href="https://github.com/tractorjuice/arckit-test-project-v16-doctors-appointment">
+    Alternative NHS appointment booking implementation
+  </Card>
+  
+  <Card title="Security & Compliance Guide" icon="shield-check" href="/examples/security-compliance">
+    Meeting regulatory requirements with ArcKit
+  </Card>
+</CardGroup>

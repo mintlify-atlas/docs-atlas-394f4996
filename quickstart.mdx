@@ -1,80 +1,332 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get started with ArcKit in under 5 minutes — install, initialize, and run your first architecture governance command
 ---
 
-## Get started in three steps
+## Overview
 
-Get your documentation site running locally and make your first customization.
+This quickstart guide will get you from zero to your first ArcKit command in under 5 minutes. You'll:
 
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+1. Install ArcKit CLI
+2. Initialize a project
+3. Run your first command
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+This guide uses **OpenCode CLI** as the example. For Claude Code or Gemini CLI, see the [Installation](/installation) guide.
 </Note>
+
+## Step 1: Install ArcKit CLI
+
+Install ArcKit CLI using pip or uv:
+
+<CodeGroup>
+  ```bash pip
+  pip install git+https://github.com/tractorjuice/arc-kit.git
+  ```
+
+  ```bash uv
+  uv tool install arckit-cli --from git+https://github.com/tractorjuice/arc-kit.git
+  ```
+</CodeGroup>
+
+<Note>
+Prefer **uv** for faster installs and better dependency management. Install uv with:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+</Note>
+
+Verify installation:
+
+```bash
+arckit --help
+```
+
+You should see the ArcKit banner and help text.
+
+## Step 2: Initialize Your Project
+
+Create a new architecture governance project:
+
+```bash
+arckit init payment-modernization --ai opencode
+```
+
+This creates:
+
+- **Project structure**: `projects/000-global/` for global principles
+- **Templates**: `.arckit/templates/` for all document templates
+- **Commands**: `.opencode/commands/` for all 54 ArcKit commands
+- **Scripts**: `.arckit/scripts/bash/` for automation helpers
+- **Documentation**: `docs/` with guides and references
+
+<Accordion title="What's created?">
+  ```text
+  payment-modernization/
+  ├── .arckit/
+  │   ├── scripts/
+  │   │   └── bash/                          # Automation scripts
+  │   ├── templates/                         # Default templates
+  │   └── templates-custom/                  # Your customizations
+  ├── projects/
+  │   └── 000-global/
+  │       └── .gitkeep                       # Global artifacts
+  ├── .opencode/
+  │   ├── commands/                          # All 54 ArcKit commands
+  │   ├── agents/                            # Research agents
+  │   ├── skills/                            # Wardley Mapping, Mermaid
+  │   └── opencode.json                      # MCP server config
+  ├── docs/
+  │   ├── guides/                            # Command guides
+  │   └── README.md                          # Documentation index
+  ├── .envrc                                 # OPENCODE_HOME config
+  ├── .gitignore                             # Git exclusions
+  ├── CHANGELOG.md                           # Version history
+  ├── DEPENDENCY-MATRIX.md                   # Artifact dependencies
+  ├── VERSION                                # Current version
+  ├── WORKFLOW-DIAGRAMS.md                   # Workflow visualizations
+  └── README.md                              # Project README
+  ```
+</Accordion>
+
+Navigate to your project:
+
+```bash
+cd payment-modernization
+```
+
+## Step 3: Set Up Environment
+
+Set the `OPENCODE_HOME` environment variable so OpenCode can discover project-specific commands:
+
+<CodeGroup>
+  ```bash direnv (recommended)
+  # Install direnv if not already installed
+  # macOS: brew install direnv
+  # Linux: apt install direnv (or package manager)
+
+  # Allow .envrc in project directory
+  direnv allow
+  ```
+
+  ```bash manual
+  export OPENCODE_HOME="$PWD/.opencode"
+  ```
+</CodeGroup>
+
+<Note>
+**direnv** automatically loads environment variables when you `cd` into the project directory. This is the recommended approach.
+
+Add this to your shell profile (`.bashrc`, `.zshrc`, etc.):
+
+```bash
+eval "$(direnv hook bash)"  # or zsh, fish, etc.
+```
+</Note>
+
+## Step 4: Start OpenCode
+
+Launch OpenCode CLI:
+
+```bash
+opencode
+```
+
+OpenCode will load ArcKit commands from `.opencode/commands/`.
+
+## Step 5: Run Your First Command
+
+Inside OpenCode, establish architecture principles for your organization:
+
+```text
+/arckit.principles Create principles for a financial services company modernizing payment systems. Focus on cloud-first, security, and regulatory compliance.
+```
+
+ArcKit will:
+
+1. Analyze your context (financial services, payments, compliance)
+2. Generate comprehensive architecture principles
+3. Save to `projects/000-global/ARC-000-PRIN-v1.0.md`
+
+Example output:
+
+```markdown
+# ARC-000-PRIN-v1.0 — Enterprise Architecture Principles
+
+## Document Control
+
+| Metadata | Value |
+|----------|-------|
+| **Document ID** | ARC-000-PRIN-v1.0 |
+| **Version** | 1.0 |
+| **Status** | Draft |
+| **Created** | 2026-03-04 |
+| **Author** | Enterprise Architecture Team |
+
+## 1. Cloud-First Architecture
+
+**Statement**: All new systems must be designed for cloud deployment...
+
+**Rationale**: Cloud platforms provide scalability, resilience...
+
+**Implications**: 
+- Development teams must adopt cloud-native patterns
+- Legacy systems require migration roadmaps
+- FinOps processes for cost governance
+...
+```
+
+<Accordion title="View full principles example">
+  See the [M365 GCC-H Migration principles](https://tractorjuice.github.io/arckit-test-project-v1-m365/#projects/000-global/ARC-000-PRIN-v1.0.md) from the ArcKit test repository for a complete example.
+</Accordion>
+
+## What's Next?
+
+Now that you've established principles, follow the ArcKit workflow:
+
+<Steps>
+  <Step title="Create Project Plan">
+    Generate a project plan with timeline, phases, and gates:
+
+    ```text
+    /arckit.plan Create project plan for payment gateway modernization
+    ```
+  </Step>
+
+  <Step title="Analyze Stakeholders">
+    Identify stakeholders, drivers, goals, and outcomes:
+
+    ```text
+    /arckit.stakeholders Analyze stakeholders for payment modernization
+    ```
+  </Step>
+
+  <Step title="Assess Risks">
+    Create a comprehensive risk register (HM Treasury Orange Book):
+
+    ```text
+    /arckit.risk Create risk register for payment system migration
+    ```
+  </Step>
+
+  <Step title="Build Business Case">
+    Create Strategic Outline Business Case (Green Book 5-case model):
+
+    ```text
+    /arckit.sobc Create SOBC for payment gateway modernization
+    ```
+  </Step>
+
+  <Step title="Define Requirements">
+    Document comprehensive requirements:
+
+    ```text
+    /arckit.requirements Build requirements for real-time payment processing with PCI-DSS compliance and FCA regulatory requirements
+    ```
+  </Step>
+
+  <Step title="Model Data">
+    Create data model with ERD, GDPR compliance, and data governance:
+
+    ```text
+    /arckit.data-model Create data model for payment transactions
+    ```
+  </Step>
+
+  <Step title="Research Technology">
+    Research available solutions with build vs buy analysis:
+
+    ```text
+    /arckit.research Research payment gateway solutions
+    ```
+  </Step>
+
+  <Step title="Strategic Planning">
+    Create Wardley Maps for strategic positioning:
+
+    ```text
+    /arckit.wardley Create Wardley Map for payment architecture
+    ```
+  </Step>
+
+  <Step title="Vendor Procurement (if needed)">
+    Generate Statement of Work (RFP):
+
+    ```text
+    /arckit.sow Generate RFP for payment gateway vendor
+    ```
+
+    For UK Government procurement:
+
+    ```text
+    /arckit.dos Generate DOS procurement for payment platform
+    /arckit.gcloud-search Search G-Cloud for payment services
+    ```
+  </Step>
+
+  <Step title="Design Review">
+    Review High-Level Design:
+
+    ```text
+    /arckit.hld-review Review payment gateway HLD
+    ```
+  </Step>
+</Steps>
+
+## Example Projects
+
+Explore complete ArcKit deliverables in public demonstration repositories:
+
+- **NHS Appointment Booking** — [arckit-test-project-v7-nhs-appointment](https://github.com/tractorjuice/arckit-test-project-v7-nhs-appointment): Digital health platform with NHS Spine integration and GDPR safeguards
+- **M365 GCC-H Migration** — [arckit-test-project-v1-m365](https://github.com/tractorjuice/arckit-test-project-v1-m365): Government cloud migration with compliance mapping
+- **Cabinet Office GenAI Platform** — [arckit-test-project-v9-cabinet-office-genai](https://github.com/tractorjuice/arckit-test-project-v9-cabinet-office-genai): Cross-government GenAI platform with responsible AI guardrails
+- **UK Government API Aggregator** — [arckit-test-project-v19-gov-api-aggregator](https://github.com/tractorjuice/arckit-test-project-v19-gov-api-aggregator): Unified access to 240+ UK Government APIs
+
+## Template Customization
+
+Customize ArcKit templates without modifying defaults:
+
+```text
+/arckit.customize requirements   # Copy requirements template for editing
+/arckit.customize all            # Copy all templates
+/arckit.customize list           # See available templates
+```
+
+**How it works:**
+
+- Default templates live in `.arckit/templates/` (refreshed by `arckit init`)
+- Your customizations go in `.arckit/templates-custom/` (preserved across updates)
+- Commands automatically check for custom templates first, falling back to defaults
+
+## Getting Help
+
+Inside your AI assistant, run:
+
+```text
+/arckit.start
+```
+
+This command provides:
+
+- Project status detection
+- Available commands exploration
+- Next step recommendations based on your current artifacts
+
+## Need More Help?
+
+- **Documentation**: [ArcKit GitHub Repository](https://github.com/tractorjuice/arc-kit)
+- **Issues**: [Report bugs or request features](https://github.com/tractorjuice/arc-kit/issues)
+- **Examples**: Browse [all 14+ test repositories](https://github.com/tractorjuice?tab=repositories&q=arckit-test-project)
+
+## Summary
+
+You've successfully:
+
+✅ Installed ArcKit CLI  
+✅ Initialized a project  
+✅ Set up your environment  
+✅ Run your first command (architecture principles)  
+✅ Learned the ArcKit workflow
+
+Next, explore the [Why ArcKit?](/why-arckit) page to understand the problems ArcKit solves.

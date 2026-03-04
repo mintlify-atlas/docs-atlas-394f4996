@@ -1,0 +1,182 @@
+---
+title: adr
+description: Document architectural decisions with options analysis and traceability
+---
+
+# Architecture Decision Record (ADR)
+
+Document architectural decisions using MADR v4.0 format with UK Government enhancements.
+
+## Command
+
+```bash
+arckit adr "<decision topic>"
+```
+
+## Description
+
+Creates Architecture Decision Records (ADRs) following MADR v4.0 format. Documents decisions with options analysis, traceability to requirements, and compliance validation.
+
+## Arguments
+
+- **Decision topic**: Subject of the architectural decision (e.g., 'API gateway selection', 'database platform')
+
+## When to Use
+
+- Significant architectural decisions affecting structure, behavior, quality
+- Technology choices (databases, frameworks, cloud services)
+- Integration patterns and protocols
+- Security and compliance approaches
+- Deployment and infrastructure decisions
+- Data management and privacy decisions
+
+## Do NOT Create ADR For
+
+- Minor implementation details (variable names, coding style)
+- Temporary workarounds or fixes
+- Decisions that don't affect other teams or systems
+
+## Required Context
+
+- **Architecture Principles** (ARC-000-PRIN-*.md) - MANDATORY
+- **Requirements** (ARC-*-REQ-*.md) - MANDATORY
+- **Risk Register** (ARC-*-RISK-*.md) - Recommended
+- **Research** (ARC-*-RSCH-*.md) - Recommended
+- **Wardley Map** (WARD) - For evolution context
+
+## Interactive Configuration
+
+Prompts for:
+
+1. **Escalation Level**:
+   - Team - Local implementation
+   - Cross-team - Integration patterns
+   - Department (Recommended) - Technology standards
+   - Cross-government - National infrastructure
+
+2. **Options Count**:
+   - 3 options (Recommended) - Do Nothing + 2 alternatives
+   - 2 options - Quick decision
+   - 4+ options - Comprehensive analysis
+
+## ADR Structure
+
+### Context and Problem Statement
+
+- Problem description
+- Business context (link to BR requirements)
+- Technical context (link to FR/NFR)
+- Regulatory context (GDPR, GDS Service Standard)
+
+### Decision Drivers (Forces)
+
+**Technical drivers**:
+- Performance, scalability, maintainability
+- Link to NFR requirements
+- Reference architecture principles
+
+**Business drivers**:
+- Cost, time to market, risk reduction
+- Link to BR requirements and stakeholder goals
+
+**Regulatory & compliance**:
+- GDS Service Standard points
+- Technology Code of Practice (TCoP)
+- NCSC Cyber Security
+- UK GDPR requirements
+
+### Considered Options
+
+Minimum 2-3 options (always include "Do Nothing"):
+
+For each option:
+- Description and implementation approach
+- Wardley Evolution Stage (Genesis/Custom/Product/Commodity)
+- ✅ Good (Pros) - Benefits, requirements met
+- ❌ Bad (Cons) - Drawbacks, trade-offs
+- Cost Analysis (CAPEX, OPEX, 3-year TCO)
+- GDS Service Standard impact
+
+### Decision Outcome
+
+- Chosen option
+- Y-Statement (structured justification)
+- Justification with evidence
+- Stakeholder consensus or dissent
+
+**Y-Statement Format**:
+```
+In the context of [use case],
+facing [concern],
+we decided for [option],
+to achieve [quality/benefit],
+accepting [downside/trade-off].
+```
+
+### Consequences
+
+- **Positive**: Benefits, capabilities, compliance
+- **Negative**: Trade-offs, limitations, technical debt
+- **Neutral**: Changes needed (training, infrastructure)
+- **Risks and Mitigations**: Table with risk, likelihood, impact
+
+### Validation & Compliance
+
+- Implementation verification (HLD, DLD, code review)
+- Monitoring & observability
+- Compliance verification (GDS, TCoP, security, GDPR)
+
+## Escalation Levels
+
+| Level | Deciders | Examples | Forum |
+|-------|----------|----------|-------|
+| Team | Tech Lead, Senior Devs | Framework choice, testing | Team standup |
+| Cross-team | Technical Architects | Integration patterns, APIs | Architecture Forum |
+| Department | Enterprise Architects, CTO | Cloud provider, security | Architecture Review Board |
+| Cross-government | TDA, GDS | National infrastructure | Technical Design Council |
+
+## Output
+
+Creates: `projects/{project}/decisions/ARC-{PROJECT_ID}-ADR-{NUM}-v{VERSION}.md`
+
+**ADR Numbering**:
+- Sequential: ADR-001, ADR-002, ADR-003
+- Never reuse numbers
+- Superseded ADRs remain with updated status
+
+## Status Transitions
+
+- Proposed → Accepted (after approval)
+- Accepted → Superseded (replaced by new ADR)
+- Accepted → Deprecated (no longer recommended)
+
+## Related Commands
+
+- `arckit hld-review` - Reflect decision in HLD
+- `arckit diagram` - Update architecture diagrams
+- `arckit traceability` - Update traceability matrix
+
+## Example
+
+```bash
+arckit adr "Use PostgreSQL for transactional data persistence"
+```
+
+Generates ADR with:
+- Options: PostgreSQL, MySQL, Do Nothing
+- Decision drivers from requirements
+- Cost analysis
+- Compliance mapping
+- Implementation plan
+
+## Next Steps
+
+After creating ADR:
+
+1. Stakeholder review and approval
+2. Update status to "Accepted"
+3. Reflect decision in HLD/DLD
+4. Update architecture diagrams
+5. Implement decision
+6. Verify with testing
+7. Schedule ADR review (3-6 months)

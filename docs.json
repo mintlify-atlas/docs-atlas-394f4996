@@ -1,122 +1,232 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "ArcKit",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#2563eb",
+    "light": "#3b82f6",
+    "dark": "#1e40af"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/tractorjuice/arc-kit"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/tractorjuice/arc-kit"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
+              "introduction",
+              "installation",
               "quickstart",
-              "development"
+              "why-arckit"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/workflow",
+              "concepts/project-structure",
+              "concepts/templates",
+              "concepts/ai-assistants"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Governance Workflow",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "workflow/planning",
+              "workflow/principles",
+              "workflow/stakeholders",
+              "workflow/risk-management",
+              "workflow/business-case",
+              "workflow/requirements",
+              "workflow/data-modeling"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Vendor Procurement",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "procurement/overview",
+              "procurement/sow-rfp",
+              "procurement/uk-digital-marketplace",
+              "procurement/vendor-evaluation"
+            ]
+          },
+          {
+            "group": "Design & Review",
+            "pages": [
+              "design/architecture-diagrams",
+              "design/wardley-mapping",
+              "design/hld-review",
+              "design/dld-review",
+              "design/adr"
+            ]
+          },
+          {
+            "group": "UK Government Compliance",
+            "pages": [
+              "compliance/service-standard",
+              "compliance/tcop",
+              "compliance/secure-by-design",
+              "compliance/ai-playbook",
+              "compliance/mod-security"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/customizing-templates",
+              "guides/sprint-planning",
+              "guides/traceability",
+              "guides/upgrading"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Command Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Overview",
             "pages": [
-              "api-reference/introduction"
+              "commands/overview"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Foundation Commands",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "commands/init",
+              "commands/start",
+              "commands/plan",
+              "commands/principles",
+              "commands/customize"
+            ]
+          },
+          {
+            "group": "Analysis & Planning",
+            "pages": [
+              "commands/stakeholders",
+              "commands/risk",
+              "commands/sobc",
+              "commands/platform-design",
+              "commands/roadmap",
+              "commands/strategy"
+            ]
+          },
+          {
+            "group": "Requirements & Data",
+            "pages": [
+              "commands/requirements",
+              "commands/data-model",
+              "commands/dpia",
+              "commands/datascout"
+            ]
+          },
+          {
+            "group": "Research & Strategy",
+            "pages": [
+              "commands/research",
+              "commands/aws-research",
+              "commands/azure-research",
+              "commands/wardley"
+            ]
+          },
+          {
+            "group": "Procurement Commands",
+            "pages": [
+              "commands/sow",
+              "commands/dos",
+              "commands/gcloud-search",
+              "commands/gcloud-clarify",
+              "commands/evaluate"
+            ]
+          },
+          {
+            "group": "Design & Architecture",
+            "pages": [
+              "commands/diagram",
+              "commands/dfd",
+              "commands/adr",
+              "commands/hld-review",
+              "commands/dld-review"
+            ]
+          },
+          {
+            "group": "Delivery & Operations",
+            "pages": [
+              "commands/backlog",
+              "commands/trello",
+              "commands/servicenow",
+              "commands/devops",
+              "commands/finops"
+            ]
+          },
+          {
+            "group": "Compliance & Security",
+            "pages": [
+              "commands/service-assessment",
+              "commands/tcop",
+              "commands/secure",
+              "commands/mod-secure",
+              "commands/ai-playbook",
+              "commands/atrs",
+              "commands/jsp-936",
+              "commands/conformance"
+            ]
+          },
+          {
+            "group": "Quality & Reporting",
+            "pages": [
+              "commands/traceability",
+              "commands/analyze",
+              "commands/story",
+              "commands/presentation",
+              "commands/pages"
+            ]
+          },
+          {
+            "group": "Advanced Commands",
+            "pages": [
+              "commands/data-mesh-contract",
+              "commands/template-builder"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Example Projects",
+            "pages": [
+              "examples/overview",
+              "examples/nhs-appointment",
+              "examples/hmrc-chatbot",
+              "examples/patent-system",
+              "examples/cabinet-office-genai"
+            ]
+          },
+          {
+            "group": "Use Cases",
+            "pages": [
+              "examples/cloud-migration",
+              "examples/platform-design",
+              "examples/vendor-selection",
+              "examples/security-compliance"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

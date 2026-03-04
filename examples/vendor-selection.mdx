@@ -1,0 +1,181 @@
+---
+title: Vendor Selection & Technology Assessment
+description: Using ArcKit to evaluate technologies, products, and supplier options
+---
+
+Learn how ArcKit accelerates vendor selection by generating evaluation criteria, compliance checklists, and comparative architecture assessments.
+
+## When to Use This Approach
+
+Use ArcKit for technology assessment when you need to:
+
+- Evaluate competing SaaS products or platforms
+- Assess build vs. buy decisions
+- Compare cloud providers (AWS, Azure, GCP)
+- Review supplier proposals against requirements
+- Generate technical evaluation scorecards
+- Document architectural implications of vendor choices
+
+## Relevant Commands
+
+```bash
+# Initialise vendor evaluation project
+arckit init --type evaluation
+
+# Generate evaluation criteria
+arckit.requirements
+
+# Document vendor solution architecture
+arckit.design --vendor vendor-name
+
+# Compliance assessment
+arckit.compliance --vendor vendor-name
+
+# Risk assessment for vendor lock-in
+arckit.risks --focus vendor-lockin
+
+# Cost comparison
+arckit.costs --compare vendor-a,vendor-b
+```
+
+## Example Walkthrough: Data Platform Vendor Selection
+
+**Reference project**: [arckit-test-project-v8-ons-data-platform](https://github.com/tractorjuice/arckit-test-project-v8-ons-data-platform)
+
+This example demonstrates evaluating analytics platforms for official statistics, including Five Safes governance requirements.
+
+### Step 1: Define Evaluation Criteria
+
+ArcKit helped generate technical requirements covering:
+- Data governance and Five Safes compliance
+- Statistical disclosure control capabilities
+- Integration with ONS data sources
+- User access and audit controls
+- Performance and scalability needs
+- UK data residency requirements
+
+### Step 2: Vendor Architecture Assessment
+
+For each vendor, documented:
+- Platform architecture and data flows
+- Security and compliance controls
+- Integration patterns with existing systems
+- Operational support model
+- Licensing and cost structure
+
+### Step 3: Compliance Verification
+
+ArcKit generated compliance checklists for:
+- Five Safes framework (Safe People, Projects, Settings, Data, Outputs)
+- UK GDPR and Statistics and Registration Service Act
+- Government security classifications
+- Accessibility (WCAG 2.1 AA)
+
+### Step 4: Risk and Lock-in Analysis
+
+Risk assessment covered:
+- Vendor dependency and exit costs
+- Data portability and migration paths
+- Proprietary vs. open standards
+- Commercial viability of supplier
+- Support and SLA guarantees
+
+### Step 5: Cost Comparison
+
+Generated total cost of ownership (TCO) models:
+- Licensing fees (per-user, per-capacity)
+- Infrastructure and hosting costs
+- Implementation and training
+- Ongoing support and maintenance
+- Exit and migration costs
+
+## Key Artifacts Generated
+
+<CardGroup cols={2}>
+  <Card title="Evaluation Criteria" icon="list-check">
+    Weighted scorecards aligned to business requirements
+  </Card>
+  
+  <Card title="Vendor Architectures" icon="sitemap">
+    Documented solution designs for each candidate
+  </Card>
+  
+  <Card title="Compliance Matrix" icon="table">
+    Requirements mapped to vendor capabilities
+  </Card>
+  
+  <Card title="TCO Analysis" icon="calculator">
+    5-year cost projections and comparison
+  </Card>
+</CardGroup>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Requirements-Driven Evaluation">
+    Use `arckit.requirements` to establish objective criteria before engaging vendors. This prevents feature-driven distraction and ensures alignment with actual needs.
+  </Accordion>
+  
+  <Accordion title="Compliance as Gateway">
+    Run `arckit.compliance` early to eliminate vendors who cannot meet regulatory requirements. No point evaluating solutions that cannot achieve certification.
+  </Accordion>
+  
+  <Accordion title="Architecture Deep-Dive">
+    Demand detailed architecture documentation from vendors, then use ArcKit to analyse integration complexity, data flows, and operational implications.
+  </Accordion>
+  
+  <Accordion title="Total Cost of Ownership">
+    Look beyond license fees. ArcKit's cost modeling captures implementation effort, training, ongoing support, and crucially - exit costs if you need to migrate.
+  </Accordion>
+  
+  <Accordion title="Lock-in Risk Assessment">
+    Use `arckit.risks --focus vendor-lockin` to document dependency risks. Understand data export formats, API portability, and migration paths before committing.
+  </Accordion>
+  
+  <Accordion title="Proof of Concept Documentation">
+    If running PoCs, use ArcKit to document PoC architecture, test scenarios, and success criteria. This ensures consistent evaluation across vendors.
+  </Accordion>
+</AccordionGroup>
+
+## Evaluation Dimensions
+
+### Functional Fit
+- Feature coverage against requirements
+- Workflow alignment with user needs
+- Customisation and extensibility options
+- Integration capabilities with existing systems
+
+### Non-Functional Requirements
+- Performance and scalability characteristics
+- Security controls and certification
+- Availability and disaster recovery
+- Support for accessibility standards
+
+### Compliance & Governance
+- Regulatory alignment (GDPR, sector-specific)
+- Data residency and sovereignty
+- Audit and logging capabilities
+- Certification status (ISO 27001, Cyber Essentials Plus)
+
+### Commercial & Risk
+- Total cost of ownership over 5 years
+- Licensing model flexibility
+- Vendor financial stability
+- Lock-in and exit strategy
+- SLA guarantees and penalty clauses
+
+## Related Examples
+
+<CardGroup cols={2}>
+  <Card title="ONS Data Platform" icon="chart-line" href="https://github.com/tractorjuice/arckit-test-project-v8-ons-data-platform">
+    Analytics platform selection with Five Safes
+  </Card>
+  
+  <Card title="Cloud Migration" icon="cloud-arrow-up" href="/examples/cloud-migration">
+    Cloud provider comparison and selection
+  </Card>
+  
+  <Card title="Security & Compliance" icon="shield-check" href="/examples/security-compliance">
+    Compliance verification for vendors
+  </Card>
+</CardGroup>

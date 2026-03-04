@@ -1,0 +1,436 @@
+---
+title: arckit init
+description: Initialize a new ArcKit project with directory structure, templates, and AI assistant integration
+---
+
+# arckit init
+
+The `arckit init` command creates a new ArcKit project with a complete directory structure, governance templates, and AI assistant integration.
+
+<Note>
+This is a **CLI command** (not a slash command). Run it directly in your terminal before starting your AI assistant.
+</Note>
+
+## Description
+
+Initializes a new ArcKit project for enterprise architecture governance by:
+
+1. Creating project directory structure
+2. Copying templates for architecture principles, requirements, SOW, etc.
+3. Setting up AI assistant commands (Codex or OpenCode)
+4. Copying documentation and guides (unless `--minimal`)
+5. Initializing git repository (optional)
+
+## Usage
+
+```bash
+arckit init [PROJECT_NAME] [OPTIONS]
+```
+
+### Basic Examples
+
+```bash
+# Create new project directory
+arckit init my-architecture-project
+
+# Initialize in current directory
+arckit init . --ai codex
+arckit init --here --ai codex
+
+# Create with specific AI assistant
+arckit init my-project --ai codex
+
+# Minimal install (skip docs)
+arckit init my-project --ai codex --minimal
+
+# Skip git initialization
+arckit init my-project --ai codex --no-git
+```
+
+## Arguments
+
+<ParamField path="PROJECT_NAME" type="string" optional>
+  Name for your new project directory. Use `.` or `--here` to initialize in the current directory.
+  
+  **Examples:**
+  - `my-architecture-project`
+  - `.` (current directory)
+  - `uk-gov-digital-service`
+</ParamField>
+
+## Options
+
+<ParamField path="--ai" type="string" default="interactive">
+  AI assistant to configure for slash command integration.
+  
+  **Choices:**
+  - `codex` - OpenAI Codex CLI
+  - `opencode` - OpenCode CLI
+  
+  <Note>
+  For **Claude Code**, use the ArcKit plugin instead:
+  ```bash
+  /plugin marketplace add tractorjuice/arc-kit
+  ```
+  
+  For **Gemini CLI**, use the ArcKit extension:
+  ```bash
+  gemini extensions install https://github.com/tractorjuice/arckit-gemini
+  ```
+  </Note>
+</ParamField>
+
+<ParamField path="--here" type="boolean" default="false">
+  Initialize project in the current directory instead of creating a new one.
+  
+  **Example:**
+  ```bash
+  arckit init --here --ai codex
+  ```
+</ParamField>
+
+<ParamField path="--no-git" type="boolean" default="false">
+  Skip git repository initialization.
+  
+  **Example:**
+  ```bash
+  arckit init my-project --ai codex --no-git
+  ```
+</ParamField>
+
+<ParamField path="--minimal" type="boolean" default="false">
+  Minimal install: skip documentation and guides. Only installs templates and commands.
+  
+  **Example:**
+  ```bash
+  arckit init my-project --ai codex --minimal
+  ```
+</ParamField>
+
+<ParamField path="--all-ai" type="boolean" default="false">
+  Install commands for all CLI-supported AI assistants (Codex and OpenCode).
+  
+  **Example:**
+  ```bash
+  arckit init my-project --all-ai
+  ```
+</ParamField>
+
+## Prerequisites
+
+<AccordionGroup>
+  <Accordion title="Required: Python 3.11+">
+    ArcKit requires Python 3.11 or later.
+    
+    ```bash
+    python --version  # Should show 3.11 or higher
+    ```
+  </Accordion>
+  
+  <Accordion title="Recommended: Git">
+    Git is recommended for version control of architecture artifacts.
+    
+    ```bash
+    git --version
+    ```
+    
+    If git is not installed, `arckit init` will skip repository initialization automatically.
+  </Accordion>
+  
+  <Accordion title="Optional: direnv">
+    direnv automatically loads environment variables when entering the project directory.
+    
+    ```bash
+    # Install direnv (macOS)
+    brew install direnv
+    
+    # Add to shell (bash)
+    echo 'eval "$(direnv hook bash)"' >> ~/.bashrc
+    
+    # Add to shell (zsh)
+    echo 'eval "$(direnv hook zsh)"' >> ~/.zshrc
+    ```
+    
+    After `arckit init`, run:
+    ```bash
+    direnv allow
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## What It Creates
+
+### Directory Structure
+
+```plaintext
+my-architecture-project/
+├── .arckit/
+│   ├── scripts/
+│   │   └── bash/              # Automation helpers
+│   ├── templates/             # Default templates (refreshed by arckit init)
+│   └── templates-custom/      # Your customizations (preserved across updates)
+├── projects/
+│   ├── 000-global/
+│   │   ├── policies/          # Enterprise standards
+│   │   └── external/          # Reference documents
+│   └── 001-project-name/      # Created by /arckit.plan
+├── .codex/                    # Codex CLI integration (if --ai codex)
+│   └── prompts/               # Slash command definitions
+├── .opencode/                 # OpenCode CLI integration (if --ai opencode)
+│   ├── commands/              # Slash command definitions
+│   └── agents/                # Specialized agents
+├── docs/
+│   ├── guides/                # Command usage guides
+│   └── README.md              # Documentation index
+├── .envrc                     # direnv configuration
+├── .gitignore                 # Git ignore patterns
+├── README.md                  # Project README
+├── VERSION                    # ArcKit version
+├── CHANGELOG.md               # Version history
+├── DEPENDENCY-MATRIX.md       # Command dependencies
+└── WORKFLOW-DIAGRAMS.md       # Visual workflows
+```
+
+### Generated Files
+
+<Tabs>
+  <Tab title="Templates">
+    **54 document templates** copied to `.arckit/templates/`:
+    - Architecture principles
+    - Requirements
+    - Risk register
+    - Business cases
+    - SOW/RFP
+    - Design reviews
+    - And 48 more...
+  </Tab>
+  
+  <Tab title="Commands">
+    **54 slash commands** configured for your AI assistant:
+    - `/arckit.plan` - Project planning
+    - `/arckit.requirements` - Requirements
+    - `/arckit.stakeholders` - Stakeholder analysis
+    - `/arckit.risk` - Risk management
+    - And 50 more...
+  </Tab>
+  
+  <Tab title="Documentation">
+    **Command guides and reference docs** (unless `--minimal`):
+    - Individual command guides
+    - Workflow diagrams
+    - Dependency matrix
+    - Changelog
+  </Tab>
+</Tabs>
+
+## Example Output
+
+```plaintext
+ █████╗ ██████╗  ██████╗██╗  ██╗██╗████████╗
+██╔══██╗██╔══██╗██╔════╝██║ ██╔╝██║╚══██╔══╝
+███████║██████╔╝██║     █████╔╝ ██║   ██║
+██╔══██║██╔══██╗██║     ██╔═██╗ ██║   ██║
+██║  ██║██║  ██║╚██████╗██║  ██╗██║   ██║
+╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝   ╚═╝
+
+Enterprise Architecture Governance & Vendor Procurement
+
+Initializing ArcKit project: my-architecture-project
+Location: /Users/name/my-architecture-project
+
+Select your AI assistant:
+1. codex (OpenAI Codex CLI)
+2. opencode (OpenCode CLI)
+
+Enter choice [1]: 1
+Selected AI assistant: OpenAI Codex CLI
+
+Creating project structure...
+✓ Project structure created
+
+Setting up templates...
+✓ Copied 54 templates
+✓ Scripts copied
+✓ Copied 54 Codex prompts
+✓ Templates configured
+
+Setting up documentation...
+✓ Copied 54 command guides
+✓ Copied docs/README.md
+✓ Copied DEPENDENCY-MATRIX.md
+✓ Copied WORKFLOW-DIAGRAMS.md
+✓ Documentation configured
+
+✓ Copied VERSION
+✓ Copied CHANGELOG.md
+✓ README created
+
+Initializing git repository...
+✓ Git repository initialized
+
+Setting up Codex environment...
+✓ Copied .codex/README.md
+✓ Copied .codex/.gitignore
+✓ Codex environment configured (.envrc created)
+
+✓ ArcKit project initialized successfully!
+
+┌─────────────────────────────────────────────────────────────────┐
+│                          Next Steps                             │
+├─────────────────────────────────────────────────────────────────┤
+│ 1. Navigate to project: cd my-architecture-project              │
+│ 2. Set up CODEX_HOME environment variable:                      │
+│    RECOMMENDED: Install direnv and run direnv allow             │
+│    Alternative: Run export CODEX_HOME="$PWD/.codex"             │
+│ 3. Start Codex: codex                                           │
+│ 4. Establish architecture principles: /arckit.principles        │
+│ 5. Create your first project: /arckit.requirements              │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+## Next Steps
+
+<Steps>
+  <Step title="Navigate to Project">
+    ```bash
+    cd my-architecture-project
+    ```
+  </Step>
+  
+  <Step title="Set Up Environment (Recommended)">
+    ```bash
+    # Install direnv (if not already installed)
+    brew install direnv  # macOS
+    
+    # Allow direnv for this project
+    direnv allow
+    ```
+    
+    Or manually set environment variable:
+    ```bash
+    export CODEX_HOME="$PWD/.codex"  # For Codex
+    export OPENCODE_HOME="$PWD/.opencode"  # For OpenCode
+    ```
+  </Step>
+  
+  <Step title="Start Your AI Assistant">
+    ```bash
+    codex      # For Codex CLI
+    opencode   # For OpenCode CLI
+    ```
+  </Step>
+  
+  <Step title="Establish Architecture Principles">
+    ```bash
+    /arckit.principles
+    ```
+    
+    This creates `projects/000-global/ARC-000-PRIN-v1.0.md` — the governance foundation required by most downstream commands.
+  </Step>
+  
+  <Step title="Create Your First Project">
+    ```bash
+    /arckit.plan        # Create project plan
+    /arckit.stakeholders # Analyze stakeholders
+    /arckit.requirements # Define requirements
+    ```
+  </Step>
+</Steps>
+
+## Customizing Templates
+
+After initialization, customize templates using the `/arckit.customize` command:
+
+```bash
+# List available templates
+/arckit.customize list
+
+# Copy requirements template for editing
+/arckit.customize requirements
+
+# Copy all templates
+/arckit.customize all
+```
+
+Customized templates are stored in `.arckit/templates-custom/` and preserved when running `arckit init` again.
+
+## Updating an Existing Project
+
+Running `arckit init` again in an existing project:
+
+<AccordionGroup>
+  <Accordion title="Refreshes Default Templates">
+    Templates in `.arckit/templates/` are updated to the latest version.
+  </Accordion>
+  
+  <Accordion title="Preserves Customizations">
+    Your custom templates in `.arckit/templates-custom/` are **never** modified.
+  </Accordion>
+  
+  <Accordion title="Updates Commands">
+    Slash commands in `.codex/prompts/` or `.opencode/commands/` are refreshed.
+  </Accordion>
+  
+  <Accordion title="Updates Documentation">
+    Guides, diagrams, and reference docs are updated to match the new version.
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Error: Directory already exists">
+    ```
+    Error: Directory 'my-project' already exists
+    ```
+    
+    **Solution:** Use a different project name or use `--here` to initialize in the current directory:
+    ```bash
+    arckit init --here --ai codex
+    ```
+  </Accordion>
+  
+  <Accordion title="Git not found">
+    ```
+    Git not found - will skip repository initialization
+    ```
+    
+    **Solution:** Install git or use `--no-git` flag:
+    ```bash
+    arckit init my-project --ai codex --no-git
+    ```
+  </Accordion>
+  
+  <Accordion title="Slash commands not working">
+    **Codex CLI:**
+    1. Verify `CODEX_HOME` is set:
+       ```bash
+       echo $CODEX_HOME  # Should show /path/to/project/.codex
+       ```
+    2. Restart Codex after setting `CODEX_HOME`
+    
+    **OpenCode CLI:**
+    1. Verify `OPENCODE_HOME` is set:
+       ```bash
+       echo $OPENCODE_HOME  # Should show /path/to/project/.opencode
+       ```
+    2. Restart OpenCode after setting `OPENCODE_HOME`
+  </Accordion>
+</AccordionGroup>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="arckit check" icon="check" href="#">
+    Verify ArcKit installation and prerequisites
+  </Card>
+  <Card title="/arckit.start" icon="flag" href="/commands/start">
+    Get oriented with guided onboarding
+  </Card>
+  <Card title="/arckit.principles" icon="shield" href="/commands/principles">
+    Create architecture principles
+  </Card>
+  <Card title="/arckit.customize" icon="wrench" href="/commands/customize">
+    Customize document templates
+  </Card>
+</CardGroup>

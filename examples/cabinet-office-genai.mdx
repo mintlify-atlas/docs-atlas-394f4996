@@ -1,0 +1,114 @@
+---
+title: Cabinet Office GenAI Platform
+description: Cross-government GenAI platform with responsible AI guardrails
+---
+
+Demonstrates enterprise-scale GenAI platform architecture with governance, security, and responsible AI controls for central government use.
+
+## Project Overview
+
+A centralised generative AI platform enabling UK government departments to deploy AI capabilities whilst maintaining strict security, ethics, and operational standards.
+
+**View the complete project**: [arckit-test-project-v9-cabinet-office-genai](https://github.com/tractorjuice/arckit-test-project-v9-cabinet-office-genai)
+
+## Key Features Documented
+
+- Multi-tenant GenAI platform architecture
+- Model marketplace and deployment pipelines
+- Responsible AI governance framework
+- Security controls for OFFICIAL data
+- Cross-department identity federation
+- MLOps and FinOps processes
+- Bias detection and monitoring
+- Explainability and audit trails
+
+## Generated Artifacts
+
+The repository includes:
+
+- Platform architecture (C4 models)
+- Tenant isolation and resource quotas
+- AI ethics and governance procedures
+- Security boundary diagrams
+- Model lifecycle management workflows
+- Cost allocation and chargeback models
+- Incident response playbooks for AI failures
+- Integration patterns with departmental systems
+
+## Commands Used
+
+```bash
+# Initialise platform project
+arckit init
+
+# Core platform architecture
+arckit.design --pattern platform
+
+# AI-specific governance
+arckit.design-review --focus ai-ethics,responsible-ai
+
+# Multi-tenancy design
+arckit.tenancy
+
+# Security architecture
+arckit.security --classification official
+
+# Cost modelling
+arckit.costs --model platform
+```
+
+## When to Use This Pattern
+
+Reference this example for:
+
+- Enterprise GenAI platforms
+- Multi-tenant AI services
+- Cross-organisational AI sharing
+- Responsible AI governance implementation
+- MLOps platform design
+- Government AI infrastructure
+- Centralized model serving
+
+## Key Learnings
+
+<AccordionGroup>
+  <Accordion title="Responsible AI at Scale">
+    ArcKit documented comprehensive governance covering bias testing, explainability requirements, human oversight triggers, and ethical review boards. Critical for government adoption.
+  </Accordion>
+  
+  <Accordion title="Multi-Tenancy Complexity">
+    Departmental isolation requires careful design. The architecture captured namespace separation, quota enforcement, network policies, and data residency controls.
+  </Accordion>
+  
+  <Accordion title="Model Lifecycle Management">
+    From experimentation to production, ArcKit documented model registration, versioning, A/B testing, monitoring, and decommissioning processes aligned with MLOps best practices.
+  </Accordion>
+  
+  <Accordion title="FinOps for AI Workloads">
+    GenAI costs escalate quickly. The design included usage tracking, cost allocation, budget alerts, and chargeback mechanisms to ensure financial accountability across tenants.
+  </Accordion>
+  
+  <Accordion title="Security Boundaries">
+    OFFICIAL data processing demands strict controls. ArcKit generated threat models, network segmentation, encryption standards, and audit logging for all AI operations.
+  </Accordion>
+</AccordionGroup>
+
+## Related Examples
+
+<CardGroup cols={2}>
+  <Card title="HMRC Tax Assistant" icon="comments" href="/examples/hmrc-chatbot">
+    Departmental GenAI chatbot implementation
+  </Card>
+  
+  <Card title="Scottish Courts GenAI" icon="gavel" href="https://github.com/tractorjuice/arckit-test-project-v14-scottish-courts">
+    Justice sector GenAI strategy
+  </Card>
+  
+  <Card title="Platform Design Guide" icon="diagram-project" href="/examples/platform-design">
+    Multi-tenant platform patterns
+  </Card>
+  
+  <Card title="Security & Compliance" icon="shield-check" href="/examples/security-compliance">
+    Regulatory compliance with ArcKit
+  </Card>
+</CardGroup>

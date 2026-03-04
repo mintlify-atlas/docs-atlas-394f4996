@@ -1,0 +1,432 @@
+---
+title: /arckit.start
+description: Get oriented with ArcKit — check project status, explore available commands, and choose your next step
+---
+
+# /arckit.start
+
+The `/arckit.start` command provides a guided onboarding and navigation experience for ArcKit. It analyzes your current project state and recommends the best next steps.
+
+<Note>
+This is a **slash command** (not a CLI command). Run it from within your AI assistant after initializing your project with `arckit init`.
+</Note>
+
+## Description
+
+Provides a console-only diagnostic and navigation aid that:
+
+- Displays ArcKit version and available commands
+- Detects current project state (projects, artifacts, completeness)
+- Checks connected MCP tools (AWS, Azure, GCP research)
+- Shows command decision tree organized by workflow
+- Provides context-aware recommendations based on project state
+- Offers conversational entry points for common workflows
+
+<Warning>
+This command does **not** create a file. It outputs a navigation aid to help you choose your next command.
+</Warning>
+
+## Usage
+
+```bash
+/arckit.start [WORKFLOW_FOCUS]
+```
+
+### Basic Examples
+
+```bash
+# General onboarding (shows full decision tree)
+/arckit.start
+
+# Focus on specific workflow area
+/arckit.start new project
+/arckit.start procurement
+/arckit.start governance review
+```
+
+## Arguments
+
+<ParamField path="WORKFLOW_FOCUS" type="string" optional>
+  Optional focus area to jump directly to a specific workflow section.
+  
+  **Examples:**
+  - `new project` - Show project initiation workflow
+  - `procurement` - Show vendor procurement workflow
+  - `governance` - Show quality and governance workflow
+  - `compliance` - Show UK Government compliance workflow
+</ParamField>
+
+## What It Shows
+
+### Welcome Banner
+
+Displays ArcKit version and high-level summary:
+
+```
+ArcKit — Enterprise Architecture Governance Toolkit
+Version 0.11.5 | 54 commands | Plugin mode
+
+Your AI-powered assistant for architecture governance, vendor procurement,
+and compliance — all driven by templates and traceability.
+```
+
+### Project State Detection
+
+Scans your `projects/` directory and displays:
+
+- **Project inventory** with completeness estimates
+- **Global foundations** (architecture principles, policies, external docs)
+- **Artifact summary** for each project
+
+**Example output:**
+
+```
+Projects
+--------
+🟢 [001] windows-11-migration-intune (12 artifacts, ~75% complete)
+🟠 [002] application-packaging (5 artifacts, ~30% complete)
+
+Global foundations:
+  ✓ Architecture Principles (ARC-000-PRIN-v1.0.md)
+  ✗ No policies directory
+  ✗ No external reference documents
+```
+
+**Completeness heuristic:**
+
+| Percentage | Project State |
+|------------|---------------|
+| 0-24% | Only stakeholders/principles/requirements |
+| 25-49% | Has research, data-model, or ADRs |
+| 50-74% | Has design reviews, SOW, or evaluations |
+| 75-100% | Has traceability, governance analysis, conformance |
+
+### Connected Tools
+
+Shows which MCP servers are available (if any):
+
+```
+Connected Tools
+---------------
+✓ AWS Knowledge — AWS service research and architecture patterns
+✓ Microsoft Learn — Azure and Microsoft documentation
+✗ Google Developer — not connected (GCP research available via web search fallback)
+```
+
+<Info>
+This section only appears if at least one cloud research MCP is detected.
+</Info>
+
+### Command Decision Tree
+
+Shows all 54 commands organized by workflow:
+
+```
+What are you working on?
+
+Starting a new project
+├── No project structure?     → /arckit.init
+├── Need principles first?    → /arckit.principles (global, required by most commands)
+├── Planning phases & gates?  → /arckit.plan
+└── Ready to scope?           → /arckit.stakeholders → /arckit.requirements
+
+Architecture decisions
+├── Technology research?      → /arckit.research (build vs buy, market scan)
+├── Cloud service research?   → /arckit.aws-research, /arckit.azure-research, /arckit.gcp-research
+├── Data architecture?        → /arckit.data-model → /arckit.datascout
+├── Platform strategy?        → /arckit.platform-design → /arckit.wardley
+└── Record a decision?        → /arckit.adr
+
+Procurement & evaluation
+├── Statement of work / RFP?  → /arckit.sow
+├── G-Cloud services?         → /arckit.gcloud-search → /arckit.gcloud-clarify
+├── Digital Outcomes?          → /arckit.dos
+└── Evaluate vendors?         → /arckit.evaluate
+
+Quality & governance
+├── Artifact health scan?     → /arckit.health
+├── Governance analysis?      → /arckit.analyze
+├── Architecture conformance? → /arckit.conformance
+├── Principles compliance?    → /arckit.principles-compliance
+└── Traceability matrix?      → /arckit.traceability
+
+UK Government compliance
+├── GDS Service Standard?     → /arckit.service-assessment
+├── Technology Code of Practice? → /arckit.tcop
+├── Secure by Design?         → /arckit.secure
+├── AI Playbook?              → /arckit.ai-playbook
+└── MOD Secure by Design?     → /arckit.mod-secure
+
+Reporting & publishing
+├── Project narrative?        → /arckit.story
+├── MARP presentation?        → /arckit.presentation
+└── GitHub Pages site?        → /arckit.pages
+```
+
+### Context-Aware Recommendations
+
+Based on your project state, provides 3-5 specific next steps:
+
+**Example for empty project:**
+
+```
+Suggested next steps
+--------------------
+1. Run /arckit.principles to establish architecture principles (required by most commands)
+2. Run /arckit.stakeholders to analyze stakeholder drivers and goals
+3. Run /arckit.requirements to create your requirements specification
+```
+
+**Example for 50% complete project:**
+
+```
+Suggested next steps
+--------------------
+1. Run /arckit.sow to generate vendor RFP (requirements are complete)
+2. Run /arckit.evaluate to create vendor evaluation framework
+3. Run /arckit.hld-review to prepare for design gate
+```
+
+### Conversational Entry Points
+
+Offers three guided workflows:
+
+```
+How can I help today?
+
+1. "I'm starting a new project"
+   → I'll guide you through init → principles → stakeholders → requirements
+
+2. "I need to make an architecture decision"
+   → I'll help with research, ADRs, and design reviews
+
+3. "I want to review existing work"
+   → I'll run health checks, governance analysis, and compliance scans
+```
+
+After this prompt, the assistant waits for your response and begins the selected workflow.
+
+## Prerequisites
+
+<Accordion title="Project initialized with arckit init">
+  The command expects a project structure created by `arckit init`:
+  
+  ```bash
+  arckit init my-project --ai codex
+  cd my-project
+  ```
+</Accordion>
+
+## Example Output
+
+<CodeGroup>
+```plaintext Full Output (No Projects)
+ArcKit — Enterprise Architecture Governance Toolkit
+Version 0.11.5 | 54 commands | Plugin mode
+
+Your AI-powered assistant for architecture governance, vendor procurement,
+and compliance — all driven by templates and traceability.
+
+Projects
+--------
+No project structure found. Run /arckit.init to create your first project.
+
+What are you working on?
+
+Starting a new project
+├── No project structure?     → /arckit.init
+├── Need principles first?    → /arckit.principles (global, required by most commands)
+├── Planning phases & gates?  → /arckit.plan
+└── Ready to scope?           → /arckit.stakeholders → /arckit.requirements
+
+[... full decision tree ...]
+
+Suggested next steps
+--------------------
+1. Run /arckit.init to create your project structure
+2. Run /arckit.principles to establish architecture principles
+3. Run /arckit.plan to create your project timeline
+
+How can I help today?
+
+1. "I'm starting a new project"
+   → I'll guide you through init → principles → stakeholders → requirements
+
+2. "I need to make an architecture decision"
+   → I'll help with research, ADRs, and design reviews
+
+3. "I want to review existing work"
+   → I'll run health checks, governance analysis, and compliance scans
+```
+
+```plaintext With Existing Projects
+ArcKit — Enterprise Architecture Governance Toolkit
+Version 0.11.5 | 54 commands | Plugin mode
+
+Your AI-powered assistant for architecture governance, vendor procurement,
+and compliance — all driven by templates and traceability.
+
+Projects
+--------
+🟢 [001] windows-11-migration-intune (12 artifacts, ~75% complete)
+  ✓ Stakeholders, Requirements, Risk, SOBC
+  ✓ Research, Data Model, ADRs
+  ✓ HLD Review, SOW, Vendor Evaluation
+  ✗ Missing: Traceability, Conformance
+
+🟠 [002] application-packaging (5 artifacts, ~30% complete)
+  ✓ Stakeholders, Requirements
+  ✓ Research, ADRs
+  ✗ Missing: Data Model, Design Reviews, SOW
+
+Global foundations:
+  ✓ Architecture Principles (ARC-000-PRIN-v1.0.md)
+  ✗ No policies directory
+  ✗ No external reference documents
+
+Connected Tools
+---------------
+✓ AWS Knowledge — AWS service research and architecture patterns
+✓ Microsoft Learn — Azure and Microsoft documentation
+
+[... full decision tree ...]
+
+Suggested next steps
+--------------------
+1. Run /arckit.traceability for project 001 (at 75%, ready for governance)
+2. Run /arckit.conformance for project 001 (verify ADR implementation)
+3. Complete project 002: Run /arckit.data-model and /arckit.sow
+4. Run /arckit.health to scan both projects for quality issues
+
+How can I help today?
+
+1. "I'm starting a new project"
+   → I'll guide you through init → principles → stakeholders → requirements
+
+2. "I need to make an architecture decision"
+   → I'll help with research, ADRs, and design reviews
+
+3. "I want to review existing work"
+   → I'll run health checks, governance analysis, and compliance scans
+```
+</CodeGroup>
+
+## Usage Patterns
+
+### Daily Standup
+
+Run at the start of your work session:
+
+```bash
+/arckit.start
+```
+
+Quickly see:
+- What projects need attention
+- What artifacts are missing
+- What governance checks are due
+
+### New Team Member Onboarding
+
+New team member runs:
+
+```bash
+/arckit.start
+```
+
+They immediately see:
+- Project inventory
+- Current state of each project
+- Available commands organized by workflow
+- Recommended next steps
+
+### Workflow-Specific Navigation
+
+Jump to a specific workflow area:
+
+```bash
+/arckit.start procurement
+```
+
+Expands the procurement section with detailed guidance:
+
+```
+Procurement & evaluation
+├── Statement of work / RFP?
+│   → /arckit.sow
+│   Prerequisites: requirements, architecture principles
+│   Creates: ARC-{ID}-SOW-v1.0.md
+│   
+├── G-Cloud services?
+│   → /arckit.gcloud-search (find services)
+│   → /arckit.gcloud-clarify (validate and clarify)
+│   Prerequisites: requirements
+│   Creates: ARC-{ID}-GCLD-v1.0.md, clarification questions
+│   
+├── Digital Outcomes?
+│   → /arckit.dos
+│   Prerequisites: requirements
+│   Creates: DOS procurement pack
+│   
+└── Evaluate vendors?
+    → /arckit.evaluate
+    Prerequisites: SOW, vendor proposals
+    Creates: ARC-{ID}-EVAL-v1.0.md, scoring matrix
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="No projects detected">
+    **Symptom:**
+    ```
+    No project structure found. Run /arckit.init to create your first project.
+    ```
+    
+    **Cause:** The `projects/` directory does not exist or is empty.
+    
+    **Solution:** Run `/arckit.plan` or manually create a project directory:
+    ```bash
+    mkdir -p projects/001-my-project
+    ```
+  </Accordion>
+  
+  <Accordion title="ArcKit version not showing">
+    **Symptom:** Version shows as "unknown" or is missing.
+    
+    **Cause:** The `VERSION` file is missing from the project root.
+    
+    **Solution:** Run `arckit init` again to refresh project files:
+    ```bash
+    arckit init --here --ai codex
+    ```
+  </Accordion>
+  
+  <Accordion title="MCP tools not detected">
+    **Symptom:** "Connected Tools" section is missing.
+    
+    **Cause:** No MCP servers are configured or connected.
+    
+    **Solution:** This is normal. The section only appears if at least one cloud research MCP is available. To enable:
+    - Install AWS Knowledge MCP
+    - Install Microsoft Learn MCP
+    - Install Google Developer Knowledge MCP
+  </Accordion>
+</AccordionGroup>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="arckit init" icon="flag" href="/commands/init">
+    Initialize ArcKit project structure
+  </Card>
+  <Card title="/arckit.plan" icon="calendar" href="/commands/plan">
+    Create project plan with timeline
+  </Card>
+  <Card title="/arckit.principles" icon="shield" href="/commands/principles">
+    Define architecture principles
+  </Card>
+  <Card title="/arckit.health" icon="heart-pulse" href="#">
+    Scan projects for quality issues
+  </Card>
+</CardGroup>

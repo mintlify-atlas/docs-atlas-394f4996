@@ -1,0 +1,516 @@
+---
+title: Data Model
+description: Generate comprehensive data models with ERDs, GDPR compliance, and data governance
+---
+
+## Overview
+
+The `data-model` command creates comprehensive data architecture documentation including Entity-Relationship Diagrams (ERDs), entity catalogs with PII identification, GDPR compliance matrices, data governance frameworks, and requirements traceability. It drives database design, API specifications, and data protection assessments.
+
+## Command Syntax
+
+```bash
+arckit data-model <project-id-or-domain>
+```
+
+**Example:**
+```bash
+arckit data-model 001
+arckit data-model "payment gateway modernization"
+arckit data-model "patient records"
+```
+
+## Prerequisites
+
+### Mandatory
+- **Requirements Document (REQ):** Must contain Data Requirements (DR-xxx)
+  - Command: `arckit requirements <project>`
+  - The tool will STOP and warn if missing
+  - **Why:** Data model MUST be based on DR-xxx requirements to ensure traceability
+
+### Recommended
+- **Stakeholder Analysis (STKE):** Identifies data owners from RACI matrix
+- **Architecture Principles (PRIN):** Provides data governance standards, privacy by design principles
+
+## Workflow
+
+### 1. Generate Requirements First
+```bash
+arckit requirements "payment gateway modernization"
+```
+
+### 2. Create Data Model
+```bash
+arckit data-model "payment gateway modernization"
+```
+
+### 3. Review Output
+The command creates:
+- **File:** `projects/001-payment-gateway-modernization/ARC-001-DATA-v1.0.md`
+- **Summary:** Shows entity counts, PII identification, GDPR status, requirements coverage
+
+### 4. Next Steps (Handoffs)
+
+<CardGroup cols={2}>
+  <Card title="HLD Review" icon="sitemap">
+    Validate database technology choices against data model
+  </Card>
+  <Card title="DLD Review" icon="code">
+    Validate schema design, indexes, query patterns
+  </Card>
+  <Card title="SOW" icon="file-contract">
+    Include data migration and governance in vendor RFP
+  </Card>
+  <Card title="Traceability" icon="diagram-project">
+    Map DR-xxx → Entities → Attributes → HLD components
+  </Card>
+</CardGroup>
+
+## Key Features
+
+### Entity-Relationship Diagram (ERD)
+Generated using **Mermaid syntax** for GitHub-renderable diagrams.
+
+**Example:**
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ TRANSACTION : places
+    CUSTOMER ||--o{ PAYMENT-METHOD : owns
+    TRANSACTION ||--|| PAYMENT-METHOD : uses
+    TRANSACTION ||--o{ REFUND-REQUEST : generates
+    
+    CUSTOMER {
+        uuid customer_id PK
+        string email UK
+        string name
+        timestamp created_at
+    }
+    
+    TRANSACTION {
+        uuid transaction_id PK
+        uuid customer_id FK
+        decimal amount
+        string currency
+        enum status
+        timestamp created_at
+    }
+```
+
+### Entity Catalog
+Detailed documentation for each entity (E-001, E-002, etc.):
+
+<Accordion title="Example: E-001 Customer Entity">
+```markdown
+### E-001: Customer
+
+**Description:** Represents a registered customer who can place transactions.
+
+**Source Requirement:** DR-001, DR-002 (Customer identity and contact storage)
+
+**Business Owner:** CFO (Customer data governance)
+
+**Technical Owner:** Data Platform Team
+
+**Data Classification:** Confidential (contains PII)
+
+**Estimated Volume:** 100,000 initial records, +10,000/month growth
+
+**Retention Period:** 7 years after last transaction (PCI-DSS requirement)
+
+**Attributes:**
+
+| Attribute | Type | Required | PII | Description | Validation | Source Req |
+|-----------|------|----------|-----|-------------|------------|------------|
+| customer_id | UUID | Yes | No | Unique identifier | UUID v4 | DR-001 |
+| email | String(255) | Yes | Yes | Contact email | RFC 5322, unique | DR-002 |
+| name | String(255) | Yes | Yes | Full name | Min 2 chars | DR-002 |
+| phone | String(20) | No | Yes | Contact number | E.164 format | DR-003 |
+| password_hash | String(255) | Yes | No | Bcrypt hash | Bcrypt (cost 12) | DR-004 |
+| created_at | Timestamp | Yes | No | Account creation | ISO 8601 | DR-001 |
+| last_login | Timestamp | No | No | Last login time | ISO 8601 | DR-005 |
+
+**Relationships:**
+- One-to-Many: Customer → Transactions
+- One-to-Many: Customer → PaymentMethods
+
+**Indexes:**
+- Primary Key: customer_id (clustered)
+- Unique Index: email
+- Index: created_at (for reporting)
+
+**Privacy Notes (GDPR):**
+- **Legal Basis:** Contract (Article 6(1)(b)) - necessary for payment processing
+- **Data Subject Rights:** SAR (export all customer data), erasure (after 7-year retention), rectification
+- **Encryption:** Email, name, phone encrypted at rest (AES-256)
+- **Access Controls:** Customer can view/edit own data; Admins read-only; Finance read-only for disputes
+```
+</Accordion>
+
+### PII Identification
+Automatically flags Personal Identifiable Information across all entities:
+
+<Warning>
+**GDPR Compliance is Mandatory**
+
+Any entity containing PII requires:
+- Legal basis for processing (GDPR Article 6)
+- Special category conditions if applicable (GDPR Article 9)
+- Data subject rights implementation (SAR, erasure, portability)
+- Encryption at rest and in transit
+- Access controls and audit logging
+- Retention limits and deletion policies
+</Warning>
+
+### Data Governance Matrix
+Defines ownership, stewardship, and access control:
+
+| Entity | Data Owner | Data Steward | Data Custodian | Access Control | Sensitivity | Compliance |
+|--------|------------|--------------|----------------|----------------|-------------|------------|
+| E-001: Customer | CFO | Customer Success Manager | IT Ops | Role-based (Customer, Admin, Finance) | Confidential | GDPR, PCI-DSS |
+| E-002: Transaction | CFO | Finance Director | IT Ops | Role-based (Customer read-only, Finance full) | Restricted | PCI-DSS, FCA |
+| E-003: PaymentMethod | CTO | Security Officer | IT Ops | Tokenized (PCI compliance) | Restricted | PCI-DSS Level 1 |
+
+### CRUD Matrix
+Maps which components can Create, Read, Update, Delete each entity:
+
+| Entity | Payment API | Admin Portal | Reporting Service | CRM Integration |
+|--------|-------------|--------------|-------------------|------------------|
+| E-001: Customer | CR-- | CRUD | -R-- | -R-- |
+| E-002: Transaction | CR-- | -R-- | -R-- | ---- |
+| E-003: PaymentMethod | CRU- | -RUD | ---- | ---- |
+| E-004: RefundRequest | CR-- | CRUD | -R-- | -R-- |
+
+**Legend:** C=Create, R=Read, U=Update, D=Delete, -=No access
+
+### Data Quality Framework
+Defines measurable quality targets:
+
+| Dimension | Definition | Target | Measurement |
+|-----------|------------|--------|-------------|
+| **Accuracy** | Data is correct and error-free | >99% | Email validation pass rate |
+| **Completeness** | Required fields are populated | 100% | Non-null check on required fields |
+| **Consistency** | Same data across systems | >98% | Reconciliation with CRM (daily) |
+| **Timeliness** | Data is up-to-date | &lt;1 hour | Transaction to reporting latency |
+| **Uniqueness** | No duplicate records | 100% | Deduplication on email (unique index) |
+| **Validity** | Conforms to format/rules | >99% | Regex/enum validation pass rate |
+
+### Requirements Traceability
+Every entity and attribute traces back to DR-xxx requirements:
+
+| Requirement | Entity | Attributes | Rationale |
+|-------------|--------|------------|----------|
+| DR-001 | E-001: Customer | customer_id, email, name | Store customer identity for authentication |
+| DR-002 | E-002: Transaction | transaction_id, amount, currency, status | Track payment transactions for reconciliation |
+| DR-003 | E-003: PaymentMethod | payment_method_id, card_token, expiry | Securely store tokenized payment methods (PCI-DSS) |
+| NFR-SEC-003 | E-001: Customer | password_hash (bcrypt) | Secure authentication (bcrypt cost 12) |
+
+## GDPR Compliance
+
+The data model includes comprehensive GDPR/DPA 2018 compliance:
+
+### Legal Basis for Processing
+For each entity containing PII, document the legal basis:
+
+- **Article 6(1)(a) - Consent:** User explicitly consents (e.g., marketing emails)
+- **Article 6(1)(b) - Contract:** Necessary for contract performance (e.g., payment processing)
+- **Article 6(1)(c) - Legal Obligation:** Required by law (e.g., tax records retention)
+- **Article 6(1)(f) - Legitimate Interest:** Necessary for legitimate interests (e.g., fraud detection)
+
+### Special Category Data (Article 9)
+If processing health, biometric, ethnic, political, religious, or genetic data:
+
+- Document Article 9 conditions (explicit consent, employment, vital interests, etc.)
+- Flag for **Data Protection Impact Assessment (DPIA)** requirement
+
+### Data Subject Rights Implementation
+
+<Checklist>
+  <Check>**Right of Access (SAR):** Export all personal data in structured format (JSON, CSV)</Check>
+  <Check>**Right to Rectification:** Allow users to update incorrect data</Check>
+  <Check>**Right to Erasure:** Delete personal data after retention period</Check>
+  <Check>**Right to Data Portability:** Export data in machine-readable format</Check>
+  <Check>**Right to Object:** Allow users to opt-out of processing (e.g., marketing)</Check>
+  <Check>**Right to Restriction:** Allow users to restrict processing</Check>
+  <Check>**Rights re Automated Decision-Making:** Provide human review for automated decisions</Check>
+</Checklist>
+
+### DPIA Requirement
+
+<Note>
+**When is a DPIA Required?**
+
+Under UK GDPR Article 35, a DPIA is required if processing is likely to result in high risk to individuals, including:
+- Systematic monitoring (e.g., CCTV, tracking)
+- Large-scale processing of special category data
+- Automated decision-making with legal/significant effects
+- Processing children's data
+- Innovative technology (AI, biometrics, blockchain)
+
+If your data model contains PII, run: `arckit dpia <project>`
+</Note>
+
+## Data Integration Mapping
+
+### Upstream Systems (Data Sources)
+
+| System | Entity Mapping | Update Frequency | Data Quality SLA | Authentication |
+|--------|----------------|------------------|------------------|----------------|
+| Salesforce CRM | Customer → Account | Real-time (webhook) | 99% accuracy | OAuth 2.0 |
+| Stripe Payments | Transaction → Charge | Real-time (API polling, 1min) | 99.9% accuracy | API key (secret) |
+| SendGrid | Customer → Contact | Batch (daily, 2am) | 95% accuracy | API key |
+
+### Downstream Systems (Data Consumers)
+
+| System | Entity Mapping | Sync Method | Latency SLA | Data Format |
+|--------|----------------|-------------|-------------|-------------|
+| Reporting Warehouse | All entities | Batch (hourly, CDC) | &lt;1 hour | Parquet |
+| Customer Portal | Customer, Transaction | API (real-time) | &lt;2 seconds | JSON |
+| CRM Analytics | Customer, Transaction | Batch (nightly) | &lt;12 hours | CSV |
+
+### Master Data Management (MDM)
+
+| Entity | Source of Truth | Rationale |
+|--------|-----------------|----------|
+| Customer | Payment API | Customers created during checkout |
+| Transaction | Payment API | Transactions originate in payment service |
+| Product | Product Catalog Service | External product database (upstream) |
+
+## Database Technology Recommendations
+
+Based on data model characteristics:
+
+<CardGroup cols={2}>
+  <Card title="Relational (PostgreSQL, MySQL)" icon="database">
+    **Best for:** Transactional data, strong consistency, ACID guarantees
+    
+    **Use when:** Complex relationships, financial data, PCI-DSS compliance
+    
+    **Example:** Payment transactions, customer accounts
+  </Card>
+  
+  <Card title="Document (MongoDB, DynamoDB)" icon="file-code">
+    **Best for:** Flexible schemas, rapid iteration, nested data
+    
+    **Use when:** Product catalogs, user profiles, CMS content
+    
+    **Example:** Customer preferences, product metadata
+  </Card>
+  
+  <Card title="Graph (Neo4j, Amazon Neptune)" icon="diagram-project">
+    **Best for:** Highly connected data, social graphs, recommendations
+    
+    **Use when:** Friend networks, fraud detection, knowledge graphs
+    
+    **Example:** Customer relationships, recommendation engines
+  </Card>
+  
+  <Card title="Time-Series (InfluxDB, TimescaleDB)" icon="chart-line">
+    **Best for:** Metrics, events, IoT data, logs
+    
+    **Use when:** High write throughput, time-based queries, retention policies
+    
+    **Example:** Transaction metrics, API logs, sensor data
+  </Card>
+</CardGroup>
+
+## UK Government Data Compliance
+
+For public sector projects:
+
+### Government Security Classifications
+- **OFFICIAL:** Routine business data (default)
+- **OFFICIAL-SENSITIVE:** Personal data, policy development
+- **SECRET:** Very sensitive information (requires accreditation)
+- **TOP SECRET:** Highest sensitivity (rare)
+
+### Data Standards
+- Use **GDS Data Standards Catalogue** where applicable
+- Prefer **open data formats** (JSON, CSV, OData)
+- Reference **ICO Data Protection guidance** for public sector
+- Follow **NCSC data security patterns**
+
+### National Data Strategy Alignment
+
+<Tip>
+**UK National Data Strategy**
+
+The data model supports:
+- **Data Foundations pillar:** Metadata standards, data quality, data cataloging
+- **Data Availability pillar:** Data access controls, sharing agreements, open data
+
+See [National Data Strategy Guide](/guides/national-data-strategy) for full mapping.
+</Tip>
+
+## Document Structure
+
+The generated document includes:
+
+```markdown
+# Data Model Document
+
+## Document Control
+- Document ID: ARC-001-DATA-v1.0
+- Version: 1.0
+- Status: DRAFT
+
+## Executive Summary
+- Total Entities: 12
+- PII Entities: 4
+- GDPR Compliance: DPIA Required
+
+## Visual ERD (Mermaid)
+[Entity-relationship diagram]
+
+## Entity Catalog
+### E-001: Customer
+### E-002: Transaction
+[...]
+
+## Data Governance Matrix
+[Ownership, stewardship, access controls]
+
+## CRUD Matrix
+[Component access permissions]
+
+## Data Integration Mapping
+[Upstream/downstream systems]
+
+## GDPR Compliance
+[Legal basis, special category data, data subject rights]
+
+## Data Quality Framework
+[Quality dimensions, metrics, targets]
+
+## Requirements Traceability
+[DR-xxx → Entity → Attribute mapping]
+
+## Implementation Guidance
+[Database technology, schema migration, backup/recovery]
+```
+
+## Real-World Example
+
+<AccordionGroup>
+  <Accordion title="Payment Gateway - Data Model Summary">
+    **Project:** Payment Gateway Modernization (Project 001)
+    
+    **Entities:** 8 entities modeled
+    - **Core Entities:** Customer, Transaction, PaymentMethod
+    - **Supporting Entities:** RefundRequest, AuditLog
+    - **Lookup/Reference Data:** Currency, PaymentStatus, TransactionType
+    
+    **Relationships:** 12 relationships defined
+    - One-to-Many: 8 (e.g., Customer → Transactions)
+    - Many-to-Many: 2 (e.g., Transaction ↔ PaymentMethod via junction table)
+    - One-to-One: 2 (e.g., Transaction → AuditLog)
+    
+    **Attributes:** 67 total attributes
+    - PII Attributes: 12 (email, name, phone, address)
+    - Encrypted Attributes: 15 (PII + sensitive financial data)
+    - Indexed Attributes: 22 (primary keys, foreign keys, performance)
+    
+    **GDPR Compliance:**
+    - **PII Entities:** Customer (name, email, phone), Transaction (billing address)
+    - **Legal Basis:** Contract (Article 6(1)(b)) - payment processing
+    - **DPIA Required:** YES (large-scale payment card processing, PCI-DSS Level 1)
+    - **Retention Periods:** 7 years (PCI-DSS), 6 years (UK tax law)
+    
+    **Data Governance:**
+    - **Data Owners:** CFO (financial data), CTO (technical data), DPO (PII)
+    - **CRUD Matrix:** 4 roles defined (Customer, Admin, Finance, Support)
+    - **Access Controls:** Role-based + attribute-based (customers see own data only)
+    
+    **Compliance:**
+    - PCI-DSS Level 1 (payment card tokenization, no plaintext storage)
+    - GDPR/DPA 2018 (PII encryption, SAR, erasure, portability)
+    - FCA regulations (financial services, UK)
+    
+    **Requirements Traceability:**
+    - Data Requirements Mapped: 8 DR-xxx requirements
+    - Unmapped Requirements: 0
+    
+    **Next Steps:**
+    - Run `/arckit dpia 001` for Data Protection Impact Assessment
+    - Run `/arckit research database-technologies` for technology selection
+    - Run `/arckit hld-review` after HLD is created
+  </Accordion>
+</AccordionGroup>
+
+## Tips & Best Practices
+
+<Tip>
+**Data Minimization (Privacy by Design)**
+
+Collect only the minimum data necessary for the purpose:
+- ❌ Store full credit card numbers
+- ✅ Store tokenized payment method IDs
+- ❌ Store date of birth for age verification
+- ✅ Store age bracket (18-25, 26-35, etc.)
+</Tip>
+
+<Warning>
+**PCI-DSS Compliance for Payment Data**
+
+If storing payment card data:
+- **NEVER** store CVV/CVC security codes
+- **NEVER** store full magnetic stripe data
+- **ALWAYS** tokenize card numbers (use payment processor tokens)
+- **ALWAYS** encrypt cardholder data at rest (AES-256)
+- **ALWAYS** use TLS 1.2+ for transmission
+</Warning>
+
+<Note>
+**Retention Policies Must Be Enforced**
+
+Define retention periods per entity and implement automated deletion:
+- Marketing data: 2 years after last interaction
+- Transaction records: 7 years (PCI-DSS, UK tax law)
+- Audit logs: 1 year (security compliance)
+- Test data: Anonymize after 30 days
+</Note>
+
+## Quality Checks
+
+Before generating the document, ArcKit validates:
+
+<Checklist>
+  <Check>All entities have unique IDs (E-001, E-002, etc.)</Check>
+  <Check>Every entity traces to at least one DR-xxx requirement</Check>
+  <Check>All PII attributes are flagged and encrypted</Check>
+  <Check>GDPR legal basis is documented for PII entities</Check>
+  <Check>Data retention periods are defined</Check>
+  <Check>Data owners are assigned from stakeholder RACI matrix</Check>
+  <Check>CRUD matrix is complete</Check>
+  <Check>Mermaid ERD syntax is valid</Check>
+</Checklist>
+
+## Related Commands
+
+<CardGroup cols={3}>
+  <Card title="Requirements" icon="list-check" href="/commands/requirements">
+    Prerequisite: Run before data-model to create DR-xxx
+  </Card>
+  <Card title="DPIA" icon="shield-halved" href="/commands/dpia">
+    Next step: Assess data protection impact if PII
+  </Card>
+  <Card title="DataScout" icon="satellite-dish" href="/commands/datascout">
+    Discovery: Find external data sources to integrate
+  </Card>
+  <Card title="HLD Review" icon="sitemap">
+    Downstream: Validate database technology choices
+  </Card>
+  <Card title="DLD Review" icon="code">
+    Downstream: Validate schema design and indexes
+  </Card>
+  <Card title="Traceability" icon="diagram-project">
+    Downstream: Map DR-xxx → Entity → HLD component
+  </Card>
+</CardGroup>
+
+## Additional Resources
+
+- [GDPR Compliance Guide](/guides/gdpr)
+- [PCI-DSS Requirements](/guides/pci-dss)
+- [Data Quality Framework](/guides/data-quality-framework)
+- [National Data Strategy](/guides/national-data-strategy)
+- [Mermaid ERD Syntax](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)

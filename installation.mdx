@@ -1,0 +1,296 @@
+---
+title: Installation
+description: Install ArcKit CLI on your platform with pip, uv, or uvx for enterprise architecture governance workflows
+---
+
+## Platform Support
+
+ArcKit CLI supports multiple installation methods across different platforms:
+
+| Platform | Claude Code Plugin | Gemini CLI Extension | Codex / OpenCode CLI |
+|----------|-------------------|---------------------|---------------------|
+| macOS | Full support | Full support | Full support |
+| Linux | Full support | Full support | Full support |
+| Windows (WSL2) | Full support | Full support | Full support |
+| Windows (native) | Full support | Full support | Partial |
+
+<Note>
+**Windows users**: The Claude Code plugin and Gemini CLI extension work natively on all platforms. For Codex CLI / OpenCode CLI on native Windows (without WSL), some commands containing inline bash snippets may require [Git Bash](https://git-scm.com/downloads/win) or [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). We recommend WSL2 for the best experience.
+</Note>
+
+## Installation Methods
+
+<Tabs>
+  <Tab title="Claude Code (Premier)">
+    **Claude Code** provides the most complete ArcKit experience with all 54 commands, 5 autonomous research agents, 4 automation hooks, and bundled MCP servers.
+
+    <Steps>
+      <Step title="Add ArcKit Plugin">
+        Install the ArcKit plugin (requires Claude Code **v2.1.63+**):
+
+        ```text
+        /plugin marketplace add tractorjuice/arc-kit
+        ```
+
+        Then install from the Discover tab.
+      </Step>
+
+      <Step title="Start Using ArcKit">
+        Claude Code is ready to use immediately — no initialization needed. All commands, agents, hooks, and MCP servers are available.
+
+        ```text
+        /arckit.principles Create principles for a financial services company
+        ```
+      </Step>
+    </Steps>
+
+    <Note>
+    **Why v2.1.63?** This version fixes memory leaks in subagents and long-running sessions (critical for ArcKit's 5 research agents), resolves MCP server cache leaks on reconnect (affects all 4 bundled MCP servers), fixes stale skill caching after `/clear`, and adds worktree config sharing.
+    </Note>
+
+    ### Why Claude Code?
+
+    Claude Code is the **primary development platform** for ArcKit and provides capabilities not available in other formats:
+
+    | Feature | Claude Code | Gemini CLI | Codex / OpenCode |
+    |---------|:-----------:|:----------:|:----------------:|
+    | 54 slash commands | ✅ | ✅ | ✅ |
+    | Templates & scripts | ✅ | ✅ | ✅ |
+    | Bundled MCP servers (AWS, Azure, GCP, DataCommons) | ✅ | ✅ (3 servers) | Manual setup |
+    | **Autonomous research agents** (5 agents) | ✅ | — | — |
+    | **SessionStart hook** (auto-detect version + projects) | ✅ | — | — |
+    | **UserPromptSubmit hook** (project context injection) | ✅ | — | — |
+    | **PreToolUse hook** (ARC filename auto-correction) | ✅ | — | — |
+    | **PermissionRequest hook** (auto-allow MCP tools) | ✅ | — | — |
+    | Automatic marketplace updates | ✅ | ✅ | Manual reinstall |
+    | Zero-config installation | ✅ | ✅ | `arckit init` required |
+  </Tab>
+
+  <Tab title="Gemini CLI">
+    **Gemini CLI** provides a zero-config experience with all 54 commands, templates, scripts, and bundled MCP servers.
+
+    <Steps>
+      <Step title="Install ArcKit Extension">
+        ```bash
+        gemini extensions install https://github.com/tractorjuice/arckit-gemini
+        ```
+
+        Zero-config: all 54 commands, templates, scripts, and bundled MCP servers (AWS Knowledge, Microsoft Learn).
+      </Step>
+
+      <Step title="Start Using ArcKit">
+        ```bash
+        gemini
+        ```
+
+        Use ArcKit commands immediately:
+
+        ```text
+        /arckit.principles Create principles for a financial services company
+        /arckit.requirements Build a payment processing system
+        ```
+      </Step>
+    </Steps>
+
+    ### Updating
+
+    Updates via:
+
+    ```bash
+    gemini extensions update arckit
+    ```
+  </Tab>
+
+  <Tab title="Codex CLI">
+    **Codex CLI** (OpenAI Codex CLI) requires manual installation and project initialization.
+
+    <Steps>
+      <Step title="Install ArcKit CLI">
+        <CodeGroup>
+          ```bash pip
+          pip install git+https://github.com/tractorjuice/arc-kit.git
+          ```
+
+          ```bash uv
+          uv tool install arckit-cli --from git+https://github.com/tractorjuice/arc-kit.git
+          ```
+
+          ```bash uvx (no install)
+          uvx --from git+https://github.com/tractorjuice/arc-kit.git arckit init my-project
+          ```
+        </CodeGroup>
+      </Step>
+
+      <Step title="Initialize Project">
+        Create a new architecture governance project:
+
+        ```bash
+        arckit init payment-modernization --ai codex
+
+        # Or initialize in current directory
+        arckit init . --ai codex
+
+        # Minimal install (skip docs and guides)
+        arckit init payment-modernization --ai codex --minimal
+        ```
+      </Step>
+
+      <Step title="Set Up Environment">
+        Set the `CODEX_HOME` environment variable:
+
+        ```bash
+        # RECOMMENDED: Install direnv and allow
+        direnv allow
+
+        # Alternative: Export manually
+        export CODEX_HOME="$PWD/.codex"
+        ```
+      </Step>
+
+      <Step title="Start Codex">
+        ```bash
+        cd payment-modernization
+        codex
+        ```
+
+        Use ArcKit commands with `/prompts:` prefix:
+
+        ```text
+        /prompts:arckit.principles Create principles for financial services
+        /prompts:arckit.requirements Build a payment processing system
+        ```
+      </Step>
+    </Steps>
+
+    ### Upgrading
+
+    ```bash
+    # Step 1: Upgrade the CLI tool
+    pip install --upgrade git+https://github.com/tractorjuice/arc-kit.git
+    # Or with uv:
+    uv tool upgrade arckit-cli --from git+https://github.com/tractorjuice/arc-kit.git
+
+    # Step 2: Update your existing project (re-run init in place)
+    cd /path/to/your-existing-project
+    arckit init --here --ai codex
+    ```
+
+    This updates commands, templates, scripts, and agents while **preserving** your project data (`projects/`) and custom templates (`.arckit/templates-custom/`).
+  </Tab>
+
+  <Tab title="OpenCode CLI">
+    **OpenCode CLI** requires manual installation and project initialization.
+
+    <Steps>
+      <Step title="Install ArcKit CLI">
+        <CodeGroup>
+          ```bash pip
+          pip install git+https://github.com/tractorjuice/arc-kit.git
+          ```
+
+          ```bash uv
+          uv tool install arckit-cli --from git+https://github.com/tractorjuice/arc-kit.git
+          ```
+
+          ```bash uvx (no install)
+          uvx --from git+https://github.com/tractorjuice/arc-kit.git arckit init my-project
+          ```
+        </CodeGroup>
+      </Step>
+
+      <Step title="Initialize Project">
+        Create a new architecture governance project:
+
+        ```bash
+        arckit init payment-modernization --ai opencode
+
+        # Or initialize in current directory
+        arckit init . --ai opencode
+        ```
+      </Step>
+
+      <Step title="Set Up Environment">
+        Set the `OPENCODE_HOME` environment variable:
+
+        ```bash
+        # RECOMMENDED: Install direnv and allow
+        direnv allow
+
+        # Alternative: Export manually
+        export OPENCODE_HOME="$PWD/.opencode"
+        ```
+      </Step>
+
+      <Step title="Start OpenCode">
+        ```bash
+        cd payment-modernization
+        opencode
+        ```
+
+        Use ArcKit commands:
+
+        ```text
+        /arckit.principles Create principles for financial services
+        /arckit.requirements Build a payment processing system
+        ```
+      </Step>
+    </Steps>
+
+    ### MCP Server Configuration
+
+    OpenCode projects include an `.opencode/opencode.json` file with MCP server configuration:
+
+    ```json
+    {
+      "$schema": "https://opencode.ai/config.json",
+      "mcp": {
+        "aws-knowledge": {
+          "type": "remote",
+          "url": "https://knowledge-mcp.global.api.aws/sse",
+          "enabled": true
+        },
+        "microsoft-learn": {
+          "type": "remote",
+          "url": "https://learn.microsoft.com/api/mcp/sse",
+          "enabled": true
+        },
+        "google-developer-knowledge": {
+          "type": "remote",
+          "url": "https://developerknowledge.googleapis.com/mcp/sse",
+          "headers": {
+            "X-Goog-Api-Key": "${GOOGLE_API_KEY}"
+          },
+          "enabled": false
+        }
+      }
+    }
+    ```
+
+    <Note>
+    Google Developer Knowledge requires a `GOOGLE_API_KEY` environment variable to enable.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Requirements
+
+ArcKit CLI requires:
+
+- **Python**: 3.11 or higher
+- **Dependencies**: 
+  - `typer` — CLI framework
+  - `rich` — Terminal formatting
+  - `httpx[socks]` — HTTP client with SOCKS support
+  - `platformdirs` — Platform-specific directory paths
+  - `readchar` — Cross-platform keyboard input
+  - `truststore>=0.10.4` — System certificate stores
+
+All dependencies are installed automatically when you install ArcKit CLI.
+
+## Latest Release
+
+**Latest Release**: [v3.0.9](https://github.com/tractorjuice/arc-kit/releases/tag/v3.0.9)
+
+## Next Steps
+
+After installation, see the [Quickstart](/quickstart) guide to create your first ArcKit project.

@@ -1,0 +1,420 @@
+---
+title: /arckit.plan
+description: Create project plan with timeline, phases, gates, and Mermaid diagrams
+---
+
+# /arckit.plan
+
+The `/arckit.plan` command creates comprehensive project plans with visual timelines, governance gates, and Mermaid diagrams following GDS Agile Delivery methodology.
+
+<Note>
+This is a **slash command** (not a CLI command). Run it from within your AI assistant after establishing architecture principles with `/arckit.principles`.
+</Note>
+
+## Description
+
+Creates a project plan showing:
+
+- **Phases**: Discovery → Alpha → Beta → Live (GDS framework)
+- **Timeline**: Gantt chart with activities, dependencies, and milestones
+- **Gates**: Decision points with approval criteria (Discovery, Alpha, Beta assessments)
+- **Workflow**: How artifacts flow through gates
+- **Integration**: When to run each ArcKit command
+- **Resources**: Team sizing and budget by phase
+
+## Usage
+
+```bash
+/arckit.plan [PROJECT_ID_OR_INITIATIVE]
+```
+
+### Basic Examples
+
+```bash
+# Create plan for new project
+/arckit.plan 001
+
+# Create plan with initiative name
+/arckit.plan Windows 11 Migration
+
+# Create plan for Alpha phase
+/arckit.plan Alpha phase
+```
+
+## Arguments
+
+<ParamField path="PROJECT_ID_OR_INITIATIVE" type="string" optional>
+  Project ID (e.g., "001") or initiative name (e.g., "Windows 11 Migration", "Alpha phase").
+  
+  **Examples:**
+  - `001` - Numeric project ID
+  - `Windows 11 Migration` - Initiative name
+  - `Alpha phase` - Phase-specific planning
+</ParamField>
+
+## Prerequisites
+
+<AccordionGroup>
+  <Accordion title="Architecture Principles (Required)">
+    Must exist: `projects/000-global/ARC-000-PRIN-v*.md`
+    
+    ```bash
+    /arckit.principles
+    ```
+  </Accordion>
+  
+  <Accordion title="Recommended Artifacts">
+    For better timeline estimates, create these first:
+    - **Stakeholders** (`/arckit.stakeholders`) - For team sizing
+    - **Requirements** (`/arckit.requirements`) - For complexity assessment
+    - **Risk Register** (`/arckit.risk`) - For timeline buffers
+    - **Business Case** (`/arckit.sobc`) - For budget constraints
+  </Accordion>
+  
+  <Accordion title="External Documents (Optional)">
+    Place existing project plans, Gantt charts, or dependency maps in:
+    - `projects/{project-dir}/external/` - Project-specific plans
+    - `projects/000-global/external/` - Enterprise programme plans
+    
+    The command will read PDFs and images to extract timelines and dependencies.
+  </Accordion>
+</AccordionGroup>
+
+## What It Creates
+
+### Document Structure
+
+<Tabs>
+  <Tab title="Executive Summary">
+    - Project name and objective
+    - Duration and budget
+    - Team size (FTE by phase)
+    - Delivery model (GDS Agile Delivery)
+    - Success criteria
+    - Key milestones
+  </Tab>
+  
+  <Tab title="Gantt Timeline">
+    Mermaid diagram showing:
+    - Discovery activities (2-12 weeks)
+    - Alpha activities (4-16 weeks)
+    - Beta activities (8-52 weeks)
+    - Live activities (ongoing)
+    - Gates as milestones
+    - Dependencies between activities
+  </Tab>
+  
+  <Tab title="Workflow Diagram">
+    Flowchart showing:
+    - Phases as boxes
+    - Gates as diamonds
+    - Approval paths (✅ Approved)
+    - Rejection paths (❌ Rejected)
+    - Feedback loops (Refine HLD, Fix Issues)
+  </Tab>
+  
+  <Tab title="Phase Details">
+    For each phase:
+    - Week-by-week activity table
+    - ArcKit commands to run
+    - Deliverables
+    - Gate approval criteria
+    - Possible outcomes
+  </Tab>
+  
+  <Tab title="ArcKit Integration">
+    Maps all 54 commands to timeline:
+    - Discovery: principles, stakeholders, requirements
+    - Alpha: research, HLD, vendor procurement
+    - Beta: DLD, implementation, testing
+    - Live: operations, traceability, governance
+  </Tab>
+</Tabs>
+
+### File Location
+
+```plaintext
+projects/{project-name}/
+└── ARC-{PROJECT_ID}-PLAN-v1.0.md
+```
+
+**Example:**
+```plaintext
+projects/001-windows-11-migration-intune/
+└── ARC-001-PLAN-v1.0.md
+```
+
+## Project Complexity Tiers
+
+The command automatically determines project complexity based on artifacts:
+
+### Small Projects (3-6 months)
+
+<ParamField path="characteristics" type="list">
+  - Simple integrations or enhancements
+  - < 30 total requirements
+  - 1-2 external integrations
+  - Standard technology stack
+  - No complex compliance (basic security)
+</ParamField>
+
+**Timeline:**
+- Discovery: 2-4 weeks
+- Alpha: 4-8 weeks
+- Beta: 8-12 weeks
+
+### Medium Projects (6-12 months)
+
+<ParamField path="characteristics" type="list">
+  - New services or significant changes
+  - 30-100 total requirements
+  - 3-5 external integrations
+  - Some custom development
+  - PCI-DSS, GDPR, or moderate compliance
+</ParamField>
+
+**Timeline:**
+- Discovery: 4-8 weeks
+- Alpha: 8-12 weeks (includes vendor procurement)
+- Beta: 12-24 weeks
+
+### Large Projects (12-24 months)
+
+<ParamField path="characteristics" type="list">
+  - Major transformations or complex systems
+  - 100+ total requirements
+  - 5+ external integrations
+  - Significant custom development
+  - Multiple compliance regimes (PCI-DSS + GDPR + sector-specific)
+  - Data migration required
+</ParamField>
+
+**Timeline:**
+- Discovery: 8-12 weeks
+- Alpha: 12-16 weeks (vendor procurement + complex design)
+- Beta: 24-52 weeks
+
+## Interactive Configuration
+
+The command asks two key questions (unless specified in arguments):
+
+### Question 1: Delivery Approach
+
+```
+What delivery approach should this project follow?
+
+1. Agile GDS (Recommended)
+   Discovery, Alpha, Beta, Live phases with iterative sprints
+   — standard for UK Government
+
+2. Waterfall
+   Sequential phases with formal stage gates
+   — suited for fixed-scope, compliance-heavy projects
+
+3. Hybrid
+   Agile delivery within waterfall governance gates
+   — common for large programmes with external vendors
+```
+
+### Question 2: Complexity
+
+```
+What is the expected project complexity?
+
+1. Small (3-6 months)
+   Under 30 requirements, 1-2 integrations, standard technology
+
+2. Medium (6-12 months)
+   30-100 requirements, 3-5 integrations, some custom development
+
+3. Large (12-24 months)
+   100+ requirements, 5+ integrations, significant custom development,
+   multiple compliance regimes
+```
+
+## Example Output
+
+<CodeGroup>
+```markdown Executive Summary
+# Project Plan: Windows 11 Enterprise Migration
+
+## Executive Summary
+
+**Project**: Windows 11 Enterprise Migration
+**Duration**: 32 weeks (8 months)
+**Budget**: £850,000
+**Team**: 6.5 FTE average
+**Delivery Model**: GDS Agile Delivery (Discovery → Alpha → Beta → Live)
+
+**Objective**: Migrate 5,000 enterprise workstations from Windows 10 to Windows 11 with Microsoft Intune
+
+**Success Criteria**:
+- 100% devices migrated within 32 weeks
+- Zero data loss during migration
+- < 2% rollback rate
+- 95% user satisfaction (post-migration survey)
+- Full compliance with enterprise security policies
+
+**Key Milestones**:
+- Discovery Complete: Week 6
+- Alpha Complete (HLD approved): Week 14
+- Beta Complete (Go-Live approved): Week 30
+- Production Launch: Week 32
+```
+
+```mermaid Gantt Timeline
+gantt
+    title Windows 11 Enterprise Migration - Project Timeline
+    dateFormat YYYY-MM-DD
+
+    section Discovery
+    Stakeholder Analysis          :a1, 2024-01-01, 2w
+    User Research                 :a2, after a1, 2w
+    Business Requirements         :a3, after a2, 2w
+    Discovery Assessment          :milestone, m1, after a3, 0d
+
+    section Alpha
+    Detailed Requirements         :b1, after m1, 3w
+    Architecture Design (HLD)     :b2, after b1, 4w
+    Vendor Evaluation             :b3, after b1, 3w
+    HLD Review & Approval         :milestone, m2, after b2, 0d
+    Security Threat Model         :b4, after b2, 2w
+    Alpha Assessment              :milestone, m3, after b4, 0d
+
+    section Beta
+    Detailed Design (DLD)         :c1, after m3, 4w
+    DLD Review & Approval         :milestone, m4, after c1, 0d
+    Sprint 1 - Pilot (100 devices):c2, after m4, 3w
+    Sprint 2 - Wave 1 (1000)      :c3, after c2, 3w
+    Sprint 3 - Wave 2 (2000)      :c4, after c3, 3w
+    Sprint 4 - Wave 3 (1900)      :c5, after c4, 3w
+    Testing & Validation          :c6, after c5, 2w
+    Beta Assessment (Go/No-Go)    :milestone, m5, after c6, 0d
+
+    section Live
+    Production Deployment         :d1, after m5, 2w
+    Hypercare                     :d2, after d1, 4w
+```
+
+```mermaid Workflow Diagram
+graph TB
+    Start[Project Initiation] --> Discovery
+
+    Discovery[Discovery Phase<br/>• Stakeholders<br/>• BRs<br/>• Principles] --> DiscGate{Discovery<br/>Assessment}
+
+    DiscGate -->|✅ Approved| Alpha
+    DiscGate -->|❌ Rejected| Stop1[Stop/Pivot]
+
+    Alpha[Alpha Phase<br/>• Detailed Requirements<br/>• HLD<br/>• Threat Model] --> HLDGate{HLD Review}
+
+    HLDGate -->|✅ Approved| AlphaGate{Alpha<br/>Assessment}
+    HLDGate -->|❌ Rejected| RefineHLD[Refine HLD]
+    RefineHLD --> HLDGate
+
+    AlphaGate -->|✅ Approved| Beta
+    AlphaGate -->|❌ Rejected| RefineAlpha[Refine Approach]
+    RefineAlpha --> Alpha
+
+    Beta[Beta Phase<br/>• DLD<br/>• Implementation<br/>• Testing] --> DLDGate{DLD Review}
+
+    DLDGate -->|✅ Approved| Build[4 Migration<br/>Sprints]
+    DLDGate -->|❌ Rejected| RefineDLD[Refine DLD]
+    RefineDLD --> DLDGate
+
+    Build --> Testing[Validation<br/>Testing]
+    Testing --> BetaGate{Beta Assessment<br/>Go/No-Go}
+
+    BetaGate -->|✅ Go-Live| Live[Production<br/>Deployment]
+    BetaGate -->|❌ No-Go| FixBlockers[Address<br/>Blockers]
+    FixBlockers --> Beta
+
+    Live --> Hypercare[Hypercare<br/>4 weeks]
+    Hypercare --> BAU[Business As Usual]
+
+    style DiscGate fill:#FFE4B5
+    style HLDGate fill:#FFE4B5
+    style AlphaGate fill:#FFE4B5
+    style DLDGate fill:#FFE4B5
+    style BetaGate fill:#FFE4B5
+    style Stop1 fill:#FFB6C1
+```
+
+```markdown Phase Details
+## Discovery Phase (Weeks 1-6)
+
+**Objective**: Validate problem and approach
+
+### Activities & Timeline
+
+| Week | Activity | ArcKit Command | Deliverable |
+|------|----------|----------------|-------------|
+| 1-2 | Stakeholder Analysis | `/arckit.stakeholders` | Stakeholder map, drivers, goals |
+| 3-4 | User Research | Manual | User needs, pain points |
+| 5 | Business Requirements | `/arckit.requirements` | BRs with acceptance criteria |
+| 6 | Initial Risk Register | `/arckit.risk` | Top 10 risks |
+
+### Gate: Discovery Assessment (Week 6)
+
+**Approval Criteria**:
+- [ ] Problem clearly defined and validated
+- [ ] User needs documented
+- [ ] Business Requirements defined (15-25 BRs)
+- [ ] Architecture principles agreed
+- [ ] No critical risks without mitigation
+- [ ] Stakeholder buy-in confirmed
+
+**Approvers**: SRO, Architecture Board
+
+**Possible Outcomes**:
+- ✅ **Go to Alpha** - Problem validated, approach feasible
+- 🔄 **Pivot** - Adjust approach based on findings
+- ❌ **Stop** - Problem not worth solving or approach not feasible
+```
+</CodeGroup>
+
+## Timeline Adjustments
+
+The command automatically adjusts timelines based on project characteristics:
+
+| Factor | Impact |
+|--------|--------|
+| **Vendor Procurement** | Alpha +6-8 weeks (SOW + evaluation + selection) |
+| **Security Heavy** | Beta +4-8 weeks (STRIDE, pen testing, SAST/DAST) |
+| **Data Migration** | Beta +4-12 weeks (migration strategy, testing, rollback) |
+| **AI Systems** | Alpha/Beta +2-4 weeks (AI Playbook, ATRS, fairness testing) |
+| **Multiple Integrations** | Alpha +1-2 weeks per complex integration |
+
+## Document Control
+
+All generated plans include auto-populated metadata:
+
+```markdown
+**Document ID**: ARC-001-PLAN-v1.0
+**Project**: Windows 11 Enterprise Migration (Project 001)
+**Version**: 1.0
+**Status**: DRAFT
+**Owner**: [Owner Name], Enterprise Architect
+**Classification**: OFFICIAL
+
+**Generated by**: ArcKit `/arckit.plan` command
+**Generated on**: 2024-01-15 14:30 GMT
+**ArcKit Version**: 0.11.5
+**AI Model**: claude-sonnet-4-20250514
+```
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="/arckit.principles" icon="shield" href="/commands/principles">
+    Required: Create architecture principles first
+  </Card>
+  <Card title="/arckit.stakeholders" icon="users" href="#">
+    Recommended: Analyze stakeholders for sizing
+  </Card>
+  <Card title="/arckit.requirements" icon="list" href="#">
+    Recommended: Define requirements for complexity
+  </Card>
+  <Card title="/arckit.roadmap" icon="map" href="#">
+    Strategic: Multi-year architecture roadmap
+  </Card>
+</CardGroup>

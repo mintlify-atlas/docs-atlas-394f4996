@@ -1,0 +1,131 @@
+---
+title: dos
+description: Generate Digital Outcomes and Specialists (DOS) procurement documentation for UK Digital Marketplace
+---
+
+# Digital Outcomes and Specialists (DOS)
+
+Generate DOS-compliant procurement documentation for the UK Digital Marketplace.
+
+## Command
+
+```bash
+arckit dos "<project ID or title>"
+```
+
+## Description
+
+Creates Digital Outcomes and Specialists (DOS) procurement documentation optimized for the UK Digital Marketplace. This framework is used for custom software development, hiring technical specialists, and delivering specific digital project outcomes.
+
+## Arguments
+
+- **Project ID or title**: Identifier or name of the project (e.g., '001', 'Data Engineering Specialist')
+
+## When to Use
+
+- For custom software development projects
+- When hiring developers, architects, or specialists
+- For delivering specific digital outcomes
+- UK Government Digital Marketplace procurement
+
+## Required Context
+
+The command reads from your project artifacts:
+
+- **Architecture Principles** (ARC-000-PRIN-*.md) - MANDATORY
+- **Requirements** (ARC-*-REQ-*.md) - MANDATORY
+- **Stakeholder Analysis** (ARC-*-STKE-*.md) - Recommended
+- **Technology Research** (ARC-*-RSCH-*.md) - Recommended
+
+## Features
+
+### DOS-Compliant Structure
+
+- Executive Summary with strategic alignment
+- Digital Outcome Description (deliverable or outcome)
+- Essential Skills (MUST have - from requirements)
+- Desirable Skills (SHOULD have)
+- Complete requirements summary (BR/FR/NFR/INT/DR)
+- Scope and boundaries
+- Evaluation criteria (40% Technical, 30% Team, 20% Quality, 10% Value)
+- Deliverables (HLD, DLD, code, tests, documentation)
+- Governance (review gates, traceability)
+
+### Requirements Mapping
+
+Automatic extraction from requirements:
+
+- **BR** → Business outcomes and value
+- **FR** → Functional capabilities needed
+- **NFR** → Non-functional expertise required
+- **INT** → Integration capabilities
+- **DR** → Data handling requirements
+
+## Output
+
+Creates: `projects/{project}/procurement/ARC-{PROJECT_ID}-DOS-v1.0.md`
+
+## Example
+
+```bash
+arckit dos "Cloud migration specialist"
+```
+
+Generates DOS documentation for hiring a cloud migration specialist, including:
+- AWS/Azure/GCP expertise requirements
+- Migration methodology expectations
+- Security and compliance skills
+- Infrastructure as Code capabilities
+- Evaluation criteria for proposals
+
+## Digital Marketplace Integration
+
+The generated document is ready for:
+
+1. Publishing on https://www.digitalmarketplace.service.gov.uk/
+2. Supplier question/answer management
+3. Proposal evaluation
+4. Contract award
+5. Contracts Finder publication
+
+## Evaluation Criteria
+
+Default evaluation weightings:
+
+- **Technical Capability (40%)**:
+  - Technical approach (20%)
+  - Evidence of delivery (10%)
+  - Understanding of requirements (10%)
+
+- **Team Experience (30%)**:
+  - Team skills match (15%)
+  - Track record (10%)
+  - Team structure (5%)
+
+- **Quality Assurance (20%)**:
+  - Testing approach (10%)
+  - Compliance & security (5%)
+  - Documentation (5%)
+
+- **Value for Money (10%)**:
+  - Cost breakdown (5%)
+  - Risk mitigation (5%)
+
+## Related Commands
+
+- `arckit evaluate` - Create vendor evaluation framework
+- `arckit hld-review` - Set up HLD review process for vendor deliverables
+- `arckit dld-review` - Set up DLD review process
+- `arckit traceability` - Validate requirements traceability
+
+## Next Steps
+
+After generating DOS documentation:
+
+1. Review with procurement team
+2. Add budget details if not specified
+3. Obtain formal approval
+4. Publish on Digital Marketplace
+5. Answer supplier questions (visible to all)
+6. Evaluate proposals using criteria
+7. Award contract and publish on Contracts Finder

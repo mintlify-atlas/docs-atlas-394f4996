@@ -1,0 +1,580 @@
+---
+title: /arckit.principles
+description: Create or update enterprise architecture principles
+---
+
+# /arckit.principles
+
+The `/arckit.principles` command creates or updates enterprise architecture principles that govern all technology decisions in your organization.
+
+<Note>
+This is a **slash command** (not a CLI command). Run it from within your AI assistant after initializing your project with `arckit init`.
+</Note>
+
+<Warning>
+**IMPORTANT**: Architecture principles are **technology-agnostic**. They define WHAT qualities the architecture must have, not HOW to implement them with specific products.
+</Warning>
+
+## Description
+
+Creates comprehensive architecture principles following TOGAF and UK Government best practices:
+
+- **Strategic Principles** (Scalability, Resilience, Interoperability, Security by Design)
+- **Data Principles** (Single Source of Truth, Data Quality, Privacy by Design)
+- **Integration Principles** (Loose Coupling, Standard Interfaces, Asynchronous Communication)
+- **Quality Attributes** (Performance, Availability, Maintainability, Observability)
+- **Development Practices** (Automation, Testing, Code Review, Continuous Improvement)
+- **Exception Process** (how to request deviations)
+
+These principles become the "constitution" for all architecture decisions, referenced in requirements documents, design reviews, and vendor evaluations.
+
+## Usage
+
+```bash
+/arckit.principles [DOMAIN_OR_FOCUS]
+```
+
+### Basic Examples
+
+```bash
+# Create principles from scratch
+/arckit.principles
+
+# Focus on specific domain
+/arckit.principles cloud-first
+/arckit.principles data governance
+/arckit.principles API design
+
+# Industry-specific principles
+/arckit.principles financial services
+/arckit.principles healthcare
+/arckit.principles retail
+/arckit.principles UK Government
+```
+
+## Arguments
+
+<ParamField path="DOMAIN_OR_FOCUS" type="string" optional>
+  Domain or focus area for principles. Can be a technical domain, industry, or specific guidance request.
+  
+  **Examples:**
+  - `cloud-first` - Cloud migration principles
+  - `data governance` - Data management principles
+  - `API design` - API and integration principles
+  - `financial services` - Add SOX, PCI-DSS compliance
+  - `healthcare` - Add HIPAA, PHI data handling
+  - `UK Government` - Add GDS, TCoP, accessibility
+</ParamField>
+
+## Prerequisites
+
+<AccordionGroup>
+  <Accordion title="Project Initialized">
+    Must have run `arckit init` to create project structure:
+    
+    ```bash
+    arckit init my-project --ai codex
+    cd my-project
+    ```
+  </Accordion>
+  
+  <Accordion title="External Governance Documents (Optional)">
+    Place existing architecture principles, TOGAF standards, or departmental policies in:
+    
+    ```plaintext
+    projects/000-global/policies/
+    ```
+    
+    The command will read PDFs and Word docs to extract existing principles.
+    
+    **If no external documents are found**, the command asks:
+    ```
+    Do you have any existing architecture principles, governance frameworks,
+    or departmental technology standards? I can read PDFs and Word docs directly.
+    Place them in `projects/000-global/policies/` and re-run, or skip to create
+    principles from scratch.
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## What It Creates
+
+### Document Structure
+
+Each principle includes:
+
+<Tabs>
+  <Tab title="Principle Statement">
+    Clear statement with MUST/SHOULD/MAY (technology-agnostic)
+    
+    **Example:**
+    ```markdown
+    ## Principle: Horizontal Scalability
+    
+    All applications MUST support horizontal scaling to meet demand.
+    ```
+  </Tab>
+  
+  <Tab title="Rationale">
+    Explains WHY this principle matters
+    
+    **Example:**
+    ```markdown
+    **Rationale**: Horizontal scaling allows adding capacity by deploying
+    more instances rather than upgrading individual servers. This provides:
+    - Linear cost scaling (pay only for capacity needed)
+    - No single point of failure
+    - Graceful degradation under load
+    - Cloud-native deployment flexibility
+    ```
+  </Tab>
+  
+  <Tab title="Implications">
+    How it affects design decisions
+    
+    **Example:**
+    ```markdown
+    **Implications**:
+    - Applications must be stateless or use external state stores
+    - Session data must be externalized (Redis, database)
+    - Database connections must use connection pooling
+    - File storage must use shared/distributed systems
+    - Load balancers required for traffic distribution
+    ```
+  </Tab>
+  
+  <Tab title="Validation Gates">
+    Checklist items to verify compliance
+    
+    **Example:**
+    ```markdown
+    **Validation Gates**:
+    - [ ] HLD shows multiple application instances
+    - [ ] No local file system dependencies
+    - [ ] Session state externalized
+    - [ ] Load testing demonstrates linear scaling
+    - [ ] Auto-scaling policies defined
+    ```
+  </Tab>
+  
+  <Tab title="Example Scenarios">
+    Good vs bad examples (without specific products)
+    
+    **Example:**
+    ```markdown
+    **Example Scenarios**:
+    
+    ✅ **Good**: Web application with stateless instances behind load balancer,
+    session data in distributed cache, auto-scaling based on CPU/memory
+    
+    ❌ **Bad**: Application stores session data on local disk, hard-coded to
+    single server IP, manual server upgrades for capacity
+    ```
+  </Tab>
+  
+  <Tab title="Common Violations">
+    Anti-patterns to avoid
+    
+    **Example:**
+    ```markdown
+    **Common Violations**:
+    - Storing session data in local memory or disk
+    - Hard-coding server hostnames or IP addresses
+    - Using in-process caches without synchronization
+    - Relying on sticky sessions for application state
+    ```
+  </Tab>
+</Tabs>
+
+### File Location
+
+```plaintext
+projects/000-global/
+└── ARC-000-PRIN-v1.0.md
+```
+
+<Info>
+The `000-global/` directory is for cross-project artifacts like architecture principles. The `000` project ID indicates this applies globally.
+</Info>
+
+## Technology-Agnostic Principles
+
+<Warning>
+**Critical Distinction**: Principles describe WHAT qualities the architecture must have, not HOW to implement them.
+</Warning>
+
+### Examples of Good vs Bad Principles
+
+<Tabs>
+  <Tab title="❌ BAD (Technology-Specific)">
+    These prescribe specific technologies:
+    
+    - "All applications MUST use Kubernetes for container orchestration"
+    - "Authentication MUST use Auth0"
+    - "Databases MUST be PostgreSQL or MySQL"
+    - "APIs MUST use REST with JSON payloads"
+    - "Message queues MUST use Apache Kafka"
+    - "Infrastructure MUST use Terraform"
+    
+    **Why bad?** They lock you into specific vendors and prevent innovation.
+  </Tab>
+  
+  <Tab title="✅ GOOD (Technology-Agnostic)">
+    These describe desired qualities:
+    
+    - "All applications MUST support horizontal scaling to meet demand"
+    - "Authentication MUST use industry-standard protocols with multi-factor authentication"
+    - "Databases MUST support ACID transactions for financial data"
+    - "APIs MUST use standard protocols with versioning and backward compatibility"
+    - "Message processing MUST guarantee at-least-once delivery"
+    - "Infrastructure MUST be defined as code with version control"
+    
+    **Why good?** They survive technology changes and allow innovation.
+  </Tab>
+</Tabs>
+
+### What TO Include
+
+<ParamField path="include" type="list">
+  - Architectural qualities (scalable, resilient, maintainable)
+  - Patterns (event-driven, microservices, layered)
+  - Practices (automation, testing, code review)
+  - Decision criteria (build vs buy, cloud vs on-premise)
+  - Constraints (compliance, security, cost)
+</ParamField>
+
+### What NOT to Include
+
+<ParamField path="exclude" type="list">
+  - Specific vendors (AWS, Azure, GCP)
+  - Specific products (Kubernetes, PostgreSQL, Kafka)
+  - Specific cloud providers
+  - Specific programming languages
+  - Specific frameworks or libraries
+</ParamField>
+
+## Industry-Specific Customization
+
+The command automatically adds industry-specific principles:
+
+<Tabs>
+  <Tab title="Financial Services">
+    **Automatically adds:**
+    - Transaction integrity principles
+    - Audit trail requirements
+    - Regulatory compliance (SOX, PCI-DSS)
+    - Data retention policies
+    - Fraud detection and prevention
+    
+    **Example:**
+    ```bash
+    /arckit.principles financial services
+    ```
+  </Tab>
+  
+  <Tab title="Healthcare">
+    **Automatically adds:**
+    - HIPAA compliance principles
+    - PHI data handling requirements
+    - Consent management
+    - Patient privacy safeguards
+    - Clinical data integrity
+    
+    **Example:**
+    ```bash
+    /arckit.principles healthcare
+    ```
+  </Tab>
+  
+  <Tab title="UK Government">
+    **Automatically adds:**
+    - GDS Service Standard alignment
+    - Technology Code of Practice (TCoP)
+    - Accessibility (WCAG 2.1 AA)
+    - Open Standards principles
+    - Security classification handling
+    
+    **Example:**
+    ```bash
+    /arckit.principles UK Government
+    ```
+  </Tab>
+  
+  <Tab title="Retail">
+    **Automatically adds:**
+    - Payment processing security
+    - Inventory system integration
+    - Customer data protection
+    - Omnichannel consistency
+    - High availability for peak traffic
+    
+    **Example:**
+    ```bash
+    /arckit.principles retail
+    ```
+  </Tab>
+</Tabs>
+
+## Versioning
+
+The command automatically detects and increments versions:
+
+### First Version (v1.0)
+
+```bash
+/arckit.principles
+```
+
+Creates: `ARC-000-PRIN-v1.0.md`
+
+### Minor Update (v1.1)
+
+**Triggers when:**
+- Scope unchanged
+- Refreshed content
+- Updated details
+- Corrections
+
+**Example:**
+```bash
+# After editing principles
+/arckit.principles update with cloud-first guidance
+```
+
+Creates: `ARC-000-PRIN-v1.1.md`
+
+**Revision History Entry:**
+```markdown
+| 1.1 | 2024-02-15 | ArcKit AI | Added cloud-first principles | J. Smith | Approved |
+```
+
+### Major Update (v2.0)
+
+**Triggers when:**
+- Scope materially changed
+- New principle categories added
+- Removed categories
+- Fundamentally different guidance
+
+**Example:**
+```bash
+# Adding AI/ML governance
+/arckit.principles add AI governance and responsible AI
+```
+
+Creates: `ARC-000-PRIN-v2.0.md`
+
+**Revision History Entry:**
+```markdown
+| 2.0 | 2024-03-01 | ArcKit AI | Added AI governance section with 8 new principles | J. Smith | Approved |
+```
+
+## Example Output
+
+<CodeGroup>
+```markdown Document Header
+# Enterprise Architecture Principles
+
+**Document ID**: ARC-000-PRIN-v1.0  
+**Project**: Global Enterprise Architecture (Project 000)  
+**Version**: 1.0  
+**Status**: DRAFT  
+**Date**: 2024-01-15  
+**Owner**: Jane Smith, Chief Architect  
+**Classification**: OFFICIAL  
+
+---
+
+## Document Control
+
+| Field | Value |
+|-------|-------|
+| Document Type | Architecture Principles |
+| Scope | Enterprise-wide |
+| Review Date | 2024-02-15 |
+| Approver | Architecture Board |
+| Distribution | All Technical Staff |
+
+## Revision History
+
+| Version | Date | Author | Changes | Reviewer | Status |
+|---------|------|--------|---------|----------|--------|
+| 1.0 | 2024-01-15 | ArcKit AI | Initial creation from `/arckit.principles` command | [PENDING] | [PENDING] |
+```
+
+```markdown Strategic Principle Example
+## 1. Horizontal Scalability
+
+**Principle**: All applications MUST support horizontal scaling to meet demand.
+
+**Rationale**: Horizontal scaling allows adding capacity by deploying more instances
+rather than upgrading individual servers. This provides:
+- Linear cost scaling (pay only for capacity needed)
+- No single point of failure
+- Graceful degradation under load
+- Cloud-native deployment flexibility
+
+**Implications**:
+- Applications must be stateless or use external state stores
+- Session data must be externalized (Redis, database, distributed cache)
+- Database connections must use connection pooling
+- File storage must use shared/distributed systems (object storage, NFS)
+- Load balancers required for traffic distribution
+
+**Validation Gates** (HLD Review, DLD Review):
+- [ ] HLD shows multiple application instances
+- [ ] No local file system dependencies for application state
+- [ ] Session state externalized to distributed cache or database
+- [ ] Load testing demonstrates linear scaling (2x instances = 2x throughput)
+- [ ] Auto-scaling policies defined with CPU/memory thresholds
+
+**Example Scenarios**:
+
+✅ **Good**: Web application with stateless instances behind load balancer,
+session data in distributed cache, auto-scaling based on CPU/memory metrics,
+horizontal pod autoscaling configured
+
+❌ **Bad**: Application stores session data on local disk, hard-coded to
+single server IP address, manual server upgrades required for capacity,
+in-memory session storage without replication
+
+**Common Violations to Avoid**:
+- Storing session data in local memory or disk
+- Hard-coding server hostnames or IP addresses in configuration
+- Using in-process caches without synchronization mechanism
+- Relying on sticky sessions for critical application state
+- Storing uploaded files on local file system
+```
+
+```markdown Data Principle Example
+## 6. Single Source of Truth
+
+**Principle**: Each data entity MUST have one authoritative source system.
+
+**Rationale**: Multiple conflicting copies of the same data lead to:
+- Data quality issues (which value is correct?)
+- Synchronization complexity and failures
+- Compliance risks (GDPR right to erasure)
+- Increased storage and maintenance costs
+
+**Implications**:
+- Master Data Management (MDM) strategy required
+- Read replicas for performance, but writes go to source system
+- Data lineage tracked from source through all derived copies
+- APIs expose authoritative data to consumers
+- Change Data Capture (CDC) for downstream synchronization
+
+**Validation Gates** (Data Model Review, Integration Review):
+- [ ] Data model identifies source system for each entity
+- [ ] Integration patterns show data flow from source
+- [ ] No circular dependencies (A writes to B, B writes to A)
+- [ ] Data lineage documented in data catalog
+- [ ] GDPR compliance verified (single deletion point)
+
+**Example Scenarios**:
+
+✅ **Good**: Customer data mastered in CRM, synchronized to order system via API,
+read replicas in analytics warehouse, data lineage tracked in catalog
+
+❌ **Bad**: Customer records in CRM, ERP, and support system with manual
+synchronization via CSV exports, no authoritative source, frequent conflicts
+
+**Common Violations to Avoid**:
+- Copying data between systems with bidirectional sync
+- Allowing multiple systems to create/update the same entity
+- Point-to-point integrations without defined data ownership
+- Spreadsheet-driven data processes that bypass source systems
+```
+</CodeGroup>
+
+## Summary
+
+After generation, the command provides:
+
+```plaintext
+Architecture Principles Created ✅
+
+Location: projects/000-global/ARC-000-PRIN-v1.0.md
+
+Summary:
+- 15 principles defined across 5 categories
+- Strategic: Scalability, Resilience, Interoperability, Security by Design
+- Data: Single Source of Truth, Data Quality, Privacy by Design
+- Integration: Loose Coupling, Standard Interfaces, Event-Driven
+- Quality: Performance, Availability, Maintainability, Observability
+- Development: Automation, Testing, Code Review
+
+Industry-specific additions:
+- UK Government: GDS Service Standard, TCoP, Accessibility
+- Financial Services: SOX compliance, PCI-DSS, audit trails
+
+Next Steps:
+1. Review principles with Architecture Board
+2. Get stakeholder sign-off
+3. Run `/arckit.stakeholders` to analyze stakeholder drivers and goals
+4. Run `/arckit.requirements` to create requirements aligned with these principles
+```
+
+## Document Control
+
+All generated principles include auto-populated metadata:
+
+```markdown
+**Generated by**: ArcKit `/arckit.principles` command
+**Generated on**: 2024-01-15 14:30 GMT
+**ArcKit Version**: 0.11.5
+**Project**: Global Enterprise Architecture (Project 000)
+**AI Model**: claude-sonnet-4-20250514
+**Generation Context**: Created from scratch with UK Government customization
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Error: Project structure not found">
+    **Cause:** The command expects `projects/000-global/` directory.
+    
+    **Solution:** Run `arckit init` first:
+    ```bash
+    arckit init my-project --ai codex
+    cd my-project
+    /arckit.principles
+    ```
+  </Accordion>
+  
+  <Accordion title="Principles too generic">
+    **Cause:** No industry or domain specified.
+    
+    **Solution:** Re-run with specific focus:
+    ```bash
+    /arckit.principles UK Government financial services
+    ```
+  </Accordion>
+  
+  <Accordion title="Want to add custom principles">
+    **Solution:** Edit the generated file directly or use `/arckit.customize`:
+    ```bash
+    /arckit.customize architecture-principles
+    ```
+    
+    Then edit `.arckit/templates-custom/architecture-principles-template.md`
+    and re-run `/arckit.principles`.
+  </Accordion>
+</AccordionGroup>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="arckit init" icon="flag" href="/commands/init">
+    Initialize project structure first
+  </Card>
+  <Card title="/arckit.principles-compliance" icon="check-circle" href="#">
+    Assess compliance with principles
+  </Card>
+  <Card title="/arckit.requirements" icon="list" href="#">
+    Create requirements aligned with principles
+  </Card>
+  <Card title="/arckit.hld-review" icon="magnifying-glass" href="#">
+    Review HLD against principles
+  </Card>
+</CardGroup>

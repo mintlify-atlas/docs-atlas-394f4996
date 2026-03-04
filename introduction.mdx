@@ -1,0 +1,335 @@
+---
+title: "Welcome to ArcKit"
+description: "Enterprise Architecture Governance & Vendor Procurement Toolkit for systematic AI-assisted architecture workflows"
+mode: custom
+---
+
+<div className="relative bg-gradient-to-br from-[#1e40af] via-[#2563eb] to-[#3b82f6] dark:from-[#0f1117] dark:via-[#1a1d27] dark:to-[#242838] py-20 overflow-hidden">
+  {/* Background pattern */}
+  <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItaDJWMzZ6TTM2IDM4djJoLTJ2LTJ6TTM0IDM2di0yaC0ydjJ6TTM0IDQwdi0yaDJ2Mnpt">') opacity-10"></div>
+  
+  <div className="relative max-w-6xl mx-auto px-6 sm:px-8">
+    <div className="grid lg:grid-cols-12 gap-12 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          Build Better Enterprise Architecture
+        </h1>
+        <p className="text-lg sm:text-xl text-white/90 mb-8 max-w-2xl leading-relaxed">
+          Transform architecture governance from scattered documents into a systematic, AI-assisted workflow. From principles to procurement to design review.
+        </p>
+        
+        <div className="flex flex-wrap gap-4">
+          <a 
+            href="/quickstart"
+            className="inline-flex items-center px-6 py-3 bg-white text-[#2563eb] font-semibold rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+          >
+            Get Started
+            <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a 
+            href="/commands/overview"
+            className="inline-flex items-center px-6 py-3 border-2 border-white/30 bg-white/10 text-white font-semibold rounded-lg hover:bg-white/20 transition-colors backdrop-blur-sm"
+          >
+            View Commands
+          </a>
+        </div>
+      </div>
+      
+      <div className="lg:col-span-5 hidden lg:block">
+        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 shadow-2xl">
+          <div className="text-white/90 font-mono text-sm space-y-2">
+            <div className="text-white/60"># Install ArcKit CLI</div>
+            <div>$ pip install git+https://github.com/tractorjuice/arc-kit.git</div>
+            <div className="pt-4 text-white/60"># Initialize your project</div>
+            <div>$ arckit init my-project --ai codex</div>
+            <div className="pt-4 text-white/60"># Start architecting</div>
+            <div>$ /arckit.principles</div>
+            <div className="text-green-400">✓ Architecture principles created</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+    The problem with traditional architecture governance
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-12 max-w-3xl">
+    Enterprise architecture suffers from scattered documents, inconsistent enforcement, manual vendor evaluation, lost traceability, and stale documentation that doesn't match reality.
+  </p>
+
+  <div className="grid md:grid-cols-3 gap-6 mb-16">
+    <div className="bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-xl p-6 hover:border-[#2563eb] dark:hover:border-[#2563eb] transition-colors">
+      <div className="w-12 h-12 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded-lg flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Template-Driven Quality</h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Comprehensive templates ensure nothing is forgotten across 54 commands covering the entire architecture lifecycle.
+      </p>
+    </div>
+
+    <div className="bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-xl p-6 hover:border-[#2563eb] dark:hover:border-[#2563eb] transition-colors">
+      <div className="w-12 h-12 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded-lg flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Systematic Workflows</h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Clear processes from requirements → procurement → design review with enforced dependencies and traceability.
+      </p>
+    </div>
+
+    <div className="bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-xl p-6 hover:border-[#2563eb] dark:hover:border-[#2563eb] transition-colors">
+      <div className="w-12 h-12 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded-lg flex items-center justify-center mb-4">
+        <svg className="w-6 h-6 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">AI Assistance</h3>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Let AI handle document generation while you focus on decisions. Works with Claude Code, Gemini CLI, Codex, and OpenCode.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+    Quick start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Get up and running with ArcKit in minutes
+  </p>
+
+  <Steps>
+    <Step title="Install ArcKit CLI">
+      Install using pip or uv for your Python environment:
+      
+      ```bash
+      # Install with pip
+      pip install git+https://github.com/tractorjuice/arc-kit.git
+
+      # Or with uv
+      uv tool install arckit-cli --from git+https://github.com/tractorjuice/arc-kit.git
+      ```
+
+      For Claude Code users, install the plugin instead:
+      ```
+      /plugin marketplace add tractorjuice/arc-kit
+      ```
+    </Step>
+
+    <Step title="Initialize your project">
+      Create a new architecture governance project:
+
+      ```bash
+      arckit init payment-modernization --ai codex
+      cd payment-modernization
+      ```
+
+      This creates the project structure with templates, scripts, and AI assistant commands.
+    </Step>
+
+    <Step title="Establish architecture principles">
+      Start your AI assistant and create governance principles:
+
+      ```bash
+      codex
+      ```
+
+      Then inside your AI assistant:
+      ```
+      /arckit.principles Create principles for a financial services company
+      ```
+
+      ArcKit will generate comprehensive principles covering cloud strategy, security frameworks, technology standards, and FinOps governance.
+    </Step>
+
+    <Step title="Build your first requirements document">
+      Create detailed requirements for your first project:
+
+      ```
+      /arckit.requirements Build a payment processing system with PCI-DSS compliance
+      ```
+
+      This generates business requirements (BR), functional requirements (FR), non-functional requirements (NFR), integration requirements (INT), and data requirements (DR).
+    </Step>
+  </Steps>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+    Explore by workflow
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Navigate ArcKit's comprehensive architecture governance capabilities
+  </p>
+
+  <CardGroup cols={2}>
+    <Card
+      title="Governance Workflow"
+      icon="landmark"
+      href="/workflow/planning"
+    >
+      Plan projects, define principles, analyze stakeholders, manage risks, and create business cases following HM Treasury frameworks
+    </Card>
+    <Card
+      title="Requirements & Data"
+      icon="database"
+      href="/workflow/requirements"
+    >
+      Document comprehensive requirements, create data models with ERD diagrams, assess GDPR compliance, and discover data sources
+    </Card>
+    <Card
+      title="Vendor Procurement"
+      icon="handshake"
+      href="/procurement/overview"
+    >
+      Generate RFPs, search UK Digital Marketplace (G-Cloud, DOS), evaluate vendors, and manage procurement workflows
+    </Card>
+    <Card
+      title="Design & Architecture"
+      icon="diagram-project"
+      href="/design/architecture-diagrams"
+    >
+      Create Wardley Maps, generate Mermaid diagrams, document architecture decisions (ADR), and conduct design reviews
+    </Card>
+    <Card
+      title="UK Government Compliance"
+      icon="shield-check"
+      href="/compliance/service-standard"
+    >
+      Assess GDS Service Standard, Technology Code of Practice, NCSC Secure by Design, AI Playbook, and MOD JSP 936
+    </Card>
+    <Card
+      title="Sprint Planning & Delivery"
+      icon="list-check"
+      href="/guides/sprint-planning"
+    >
+      Generate product backlogs with GDS user stories, export to Trello, design ServiceNow CMDB, and track traceability
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+    Key features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Everything you need for enterprise architecture governance
+  </p>
+
+  <div className="grid md:grid-cols-2 gap-4">
+    <div className="flex items-start gap-3 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-lg p-4">
+      <div className="w-6 h-6 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg className="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 dark:text-white mb-1">54 AI-Assisted Commands</h4>
+        <p className="text-sm text-gray-600 dark:text-gray-400">Complete architecture lifecycle from principles to deployment</p>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-3 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-lg p-4">
+      <div className="w-6 h-6 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg className="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 dark:text-white mb-1">UK Government Compliance</h4>
+        <p className="text-sm text-gray-600 dark:text-gray-400">GDS Service Standard, TCoP, NCSC CAF, MOD JSP 936</p>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-3 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-lg p-4">
+      <div className="w-6 h-6 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg className="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 dark:text-white mb-1">HM Treasury Frameworks</h4>
+        <p className="text-sm text-gray-600 dark:text-gray-400">Orange Book risk management, Green Book business case (5-case model)</p>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-3 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-lg p-4">
+      <div className="w-6 h-6 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg className="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 dark:text-white mb-1">Wardley Mapping</h4>
+        <p className="text-sm text-gray-600 dark:text-gray-400">Strategic technology positioning and build vs buy analysis</p>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-3 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-lg p-4">
+      <div className="w-6 h-6 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg className="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 dark:text-white mb-1">Requirements Traceability</h4>
+        <p className="text-sm text-gray-600 dark:text-gray-400">End-to-end traceability from stakeholder goals to sprint stories</p>
+      </div>
+    </div>
+
+    <div className="flex items-start gap-3 bg-white dark:bg-[#1a1d27] border border-gray-200 dark:border-[#27272a] rounded-lg p-4">
+      <div className="w-6 h-6 bg-[#2563eb]/10 dark:bg-[#2563eb]/20 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg className="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+      <div>
+        <h4 className="font-semibold text-gray-900 dark:text-white mb-1">GDPR/DPA 2018 Compliance</h4>
+        <p className="text-sm text-gray-600 dark:text-gray-400">Data modeling with ERD, DPIA assessment, and ICO compliance</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div className="mt-20 mb-16 max-w-5xl mx-auto px-6">
+  <div className="bg-gradient-to-br from-[#2563eb] to-[#3b82f6] dark:from-[#1e40af] dark:to-[#2563eb] rounded-2xl p-8 sm:p-12 text-center">
+    <h2 className="text-3xl font-bold text-white mb-4">
+      Ready to transform your architecture governance?
+    </h2>
+    <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+      Start building systematic, traceable, AI-assisted architecture workflows today
+    </p>
+    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <a 
+        href="/quickstart"
+        className="inline-flex items-center justify-center px-6 py-3 bg-white text-[#2563eb] font-semibold rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+      >
+        Get Started Now
+        <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+      <a 
+        href="https://github.com/tractorjuice/arc-kit"
+        target="_blank"
+        className="inline-flex items-center justify-center px-6 py-3 border-2 border-white/30 bg-white/10 text-white font-semibold rounded-lg hover:bg-white/20 transition-colors backdrop-blur-sm"
+      >
+        View on GitHub
+        <svg className="ml-2 w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
