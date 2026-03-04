@@ -1,0 +1,81 @@
+---
+title: "/arckit.health"
+description: "Scan projects for stale research, forgotten ADRs, unresolved conditions, and broken traceability"
+icon: "heart-pulse"
+---
+
+## Overview
+
+Perform a **diagnostic health check** across all ArcKit projects to identify governance artifacts that need attention — stale data, forgotten decisions, unresolved conditions, broken traceability, and version drift.
+
+<Warning>
+**Console-only diagnostic.** This command does NOT create a file — it outputs a health report directly to your conversation. The only file written is `docs/health.json` for dashboard integration.
+</Warning>
+
+## When to Use
+
+Run `/arckit.health` to:
+- Periodic governance health audits (monthly/quarterly)
+- Before major milestones or design reviews
+- After team transitions to identify forgotten artifacts
+- Troubleshoot traceability gaps
+
+## Usage
+
+```bash
+# Scan all projects
+/arckit.health
+
+# Scan specific project
+/arckit.health 001-payment-gateway
+
+# Show only high-severity findings
+/arckit.health SEVERITY=HIGH
+
+# Check what would be stale as of a specific date
+/arckit.health SINCE=2024-01-01
+```
+
+## Detection Rules
+
+| Rule | Severity | Threshold |
+|------|----------|----------|
+| **STALE-RSCH** | HIGH | Research documents &gt;6 months old |
+| **FORGOTTEN-ADR** | HIGH | ADR status "Proposed" for &gt;30 days |
+| **UNRESOLVED-COND** | HIGH | Review conditions without resolution |
+| **ORPHAN-ARTIFACT** | MEDIUM | Artifacts not referenced in traceability |
+| **MISSING-TRAC** | MEDIUM | Projects without traceability matrix |
+| **VERSION-DRIFT** | LOW | Multiple artifact versions without changelog |
+| **STALE-VENDOR** | LOW | Vendor proposals &gt;6 months old |
+
+## Output Format
+
+The command displays:
+
+1. **Health Score** (0-100%)
+2. **Summary Statistics** (total artifacts, findings by severity)
+3. **Detailed Findings** with:
+   - Severity level (🔴 HIGH / 🟠 MEDIUM / 🟡 LOW)
+   - Affected artifact path
+   - Issue description
+   - Suggested remediation
+
+## What It Does NOT Do
+
+<Note>
+This command **does NOT modify any project files**. It is purely diagnostic. You must manually address the findings.
+</Note>
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="Analyze" icon="magnifying-glass-chart" href="/commands/analyze">
+    Comprehensive governance quality analysis
+  </Card>
+  <Card title="Traceability" icon="link" href="/commands/traceability">
+    Generate requirements traceability matrix
+  </Card>
+  <Card title="Story" icon="book" href="/commands/story">
+    Generate project story with timeline
+  </Card>
+</CardGroup>

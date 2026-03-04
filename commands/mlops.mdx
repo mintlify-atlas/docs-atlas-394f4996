@@ -1,0 +1,89 @@
+---
+title: "/arckit.mlops"
+description: "Create MLOps strategy with model lifecycle, pipelines, serving, and monitoring"
+icon: "brain-circuit"
+---
+
+## Overview
+
+Generate a comprehensive **MLOps Strategy** document that defines how ML/AI models will be developed, deployed, monitored, and governed throughout their lifecycle. Ensures AI systems are reliable, reproducible, and compliant with governance requirements.
+
+## When to Use
+
+Use `/arckit.mlops` when your project includes:
+- Machine Learning models (classification, regression, NLP, computer vision)
+- Large Language Models (LLMs) or Generative AI
+- Algorithmic decision-making systems
+- AI-assisted automation
+
+**Run after**:
+1. `/arckit.requirements` - understand ML use cases
+2. `/arckit.data-model` - understand training data
+3. `/arckit.ai-playbook` - governance context (UK Gov)
+
+## Usage
+
+```bash
+/arckit.mlops SageMaker for fraud detection model
+/arckit.mlops Vertex AI GenAI chatbot with LLM fine-tuning
+/arckit.mlops Azure ML classification pipeline
+```
+
+## What It Creates
+
+**File**: `projects/{project}/ARC-{PID}-MLOP-v1.0.md`
+
+**Sections**:
+1. **ML Use Cases** - Model purpose, inputs, outputs, performance targets
+2. **Model Lifecycle** - Training, validation, deployment, monitoring, retirement
+3. **MLOps Maturity** - Level 0-4 assessment and target state
+4. **Training Pipeline** - Data prep, feature engineering, training, evaluation
+5. **Serving Infrastructure** - Batch vs real-time, scaling, latency SLAs
+6. **Feature Store** - Feature engineering, storage, serving
+7. **Model Monitoring** - Drift detection, performance degradation, fairness
+8. **Model Registry** - Versioning, lineage, metadata
+9. **Responsible AI** - Bias testing, explainability, human oversight
+10. **Governance** - UK AI Playbook, ATRS, MOD JSP 936 (if applicable)
+11. **Cost Management** - Training costs, inference costs, optimization
+
+## MLOps Maturity Levels
+
+| Level | Characteristics | Automation |
+|-------|-----------------|------------|
+| **Level 0** | Manual process, scripts, notebooks | None |
+| **Level 1** | ML pipeline automation | Training |
+| **Level 2** | CI/CD for ML pipelines | Training + Deployment |
+| **Level 3** | Automated monitoring and retraining | Full lifecycle |
+| **Level 4** | Self-healing, auto-scaling, A/B testing | Autonomous |
+
+## Supported ML Platforms
+
+- **AWS SageMaker** - Managed training, hosting, Pipelines
+- **Google Vertex AI** - Unified ML platform, AutoML, Workbench
+- **Azure Machine Learning** - Designer, Pipelines, Endpoints
+- **MLflow** - Open source experiment tracking and serving
+- **Kubeflow** - Kubernetes-native ML workflows
+
+## UK Government AI Compliance
+
+Integrates with:
+- `/arckit.ai-playbook` - 10 AI principles, 6 ethical themes
+- `/arckit.atrs` - Algorithmic Transparency Recording Standard
+- `/arckit.jsp-936` - MOD AI assurance (defence projects)
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="AI Playbook" icon="book" href="/commands/ai-playbook">
+    UK Government AI Playbook compliance
+  </Card>
+  <Card title="DevOps" icon="infinity" href="/commands/devops">
+    CI/CD pipelines for model deployment
+  </Card>
+  <Card title="FinOps" icon="sterling-sign" href="/commands/finops">
+    ML infrastructure cost optimization
+  </Card>
+  <Card title="Data Model" icon="database" href="/commands/data-model">
+    Training data schema and governance
+  </Card>
+</CardGroup>

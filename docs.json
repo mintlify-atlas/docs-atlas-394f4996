@@ -138,6 +138,7 @@
               "commands/research",
               "commands/aws-research",
               "commands/azure-research",
+              "commands/gcp-research",
               "commands/wardley"
             ]
           },
@@ -168,7 +169,9 @@
               "commands/trello",
               "commands/servicenow",
               "commands/devops",
-              "commands/finops"
+              "commands/finops",
+              "commands/mlops",
+              "commands/operationalize"
             ]
           },
           {
@@ -189,6 +192,8 @@
             "pages": [
               "commands/traceability",
               "commands/analyze",
+              "commands/health",
+              "commands/principles-compliance",
               "commands/story",
               "commands/presentation",
               "commands/pages"

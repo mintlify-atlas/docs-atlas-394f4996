@@ -1,0 +1,103 @@
+---
+title: "/arckit.principles-compliance"
+description: "Assess compliance with architecture principles and generate scorecard with gaps"
+icon: "clipboard-check"
+---
+
+## Overview
+
+Generate a comprehensive **compliance assessment** that measures adherence to each architecture principle defined in your organization. Includes RAG status (Red/Amber/Green), evidence links, gaps, and actionable recommendations.
+
+<Note>
+**Point-in-time assessment** - Run at key project gates (Discovery, Alpha, Beta, Live) to track compliance over time.
+</Note>
+
+## When to Use
+
+Use `/arckit.principles-compliance` to:
+- Validate project compliance before design reviews
+- Assess vendor proposals against principles
+- Track compliance improvement over time
+- Prepare for architecture governance board reviews
+
+**Prerequisites**: Architecture principles (`/arckit.principles`)
+
+## Usage
+
+```bash
+/arckit.principles-compliance 001-payment-gateway
+/arckit.principles-compliance security principles only
+/arckit.principles-compliance all projects
+```
+
+## What It Creates
+
+**File**: `projects/{project}/ARC-{PID}-PCOM-v1.0.md`
+
+**Sections**:
+1. **Executive Summary** - Overall compliance score and RAG distribution
+2. **Principle Assessment** - For each principle:
+   - RAG status (🔴 RED / 🟠 AMBER / 🟢 GREEN)
+   - Evidence from artifacts (with file refs and line numbers)
+   - Gaps identified
+   - Recommendations for improvement
+3. **Compliance Scorecard** - Matrix of principles vs RAG status
+4. **Gap Analysis** - Prioritized list of non-compliance issues
+5. **Action Plan** - Remediation steps with owners and timelines
+6. **Exception Requests** - Principles requiring formal exception approval
+
+## RAG Assessment Criteria
+
+| Status | Criteria |
+|--------|----------|
+| 🟢 **GREEN** | Full compliance with concrete evidence in multiple artifacts |
+| 🟠 **AMBER** | Partial compliance, some gaps, or weak evidence |
+| 🔴 **RED** | Non-compliance or no evidence found |
+
+## Evidence Sources
+
+The assessment searches these artifacts for evidence:
+- Requirements (`ARC-*-REQ-*.md`)
+- High-Level Design (`hld-*.md`)
+- Detailed Design (`dld-*.md`)
+- TCoP Assessment (`ARC-*-TCOP-*.md`)
+- Secure by Design (`ARC-*-SECD-*.md`)
+- Data Model (`ARC-*-DATA-*.md`)
+- Traceability Matrix (`ARC-*-TRAC-*.md`)
+
+<Warning>
+**Evidence-based assessment** - RAG status must be justified by concrete evidence (file references, section numbers). Avoid vague statements.
+</Warning>
+
+## Dynamic Principle Extraction
+
+The command automatically extracts **all principles** from `projects/000-global/ARC-000-PRIN-*.md` - whether you have 5, 10, or 20 principles.
+
+## Compliance Score
+
+Overall score calculation:
+```
+Score = (GREEN × 100 + AMBER × 50 + RED × 0) / Total Principles
+```
+
+- **90-100%** - Excellent compliance
+- **70-89%** - Good compliance, minor gaps
+- **50-69%** - Acceptable, significant improvements needed
+- **&lt;50%** - Poor compliance, major rework required
+
+## Related Commands
+
+<CardGroup cols={2}>
+  <Card title="Principles" icon="landmark" href="/commands/principles">
+    Create architecture principles
+  </Card>
+  <Card title="HLD Review" icon="eye" href="/commands/hld-review">
+    Review design against principles
+  </Card>
+  <Card title="Analyze" icon="magnifying-glass-chart" href="/commands/analyze">
+    Comprehensive governance analysis
+  </Card>
+  <Card title="TCoP" icon="book-open" href="/commands/tcop">
+    Technology Code of Practice compliance
+  </Card>
+</CardGroup>
