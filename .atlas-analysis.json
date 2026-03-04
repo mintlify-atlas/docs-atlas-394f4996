@@ -1,0 +1,266 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "ArcKit",
+  "projectDescription": "Enterprise Architecture Governance & Vendor Procurement Toolkit for systematic AI-assisted architecture workflows",
+  "theme": "aspen",
+  "primaryColor": "#2563eb",
+  "lightColor": "#3b82f6",
+  "darkColor": "#1e40af",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart",
+              "why-arckit"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/workflow",
+              "concepts/project-structure",
+              "concepts/templates",
+              "concepts/ai-assistants"
+            ]
+          },
+          {
+            "group": "Governance Workflow",
+            "pages": [
+              "workflow/planning",
+              "workflow/principles",
+              "workflow/stakeholders",
+              "workflow/risk-management",
+              "workflow/business-case",
+              "workflow/requirements",
+              "workflow/data-modeling"
+            ]
+          },
+          {
+            "group": "Vendor Procurement",
+            "pages": [
+              "procurement/overview",
+              "procurement/sow-rfp",
+              "procurement/uk-digital-marketplace",
+              "procurement/vendor-evaluation"
+            ]
+          },
+          {
+            "group": "Design & Review",
+            "pages": [
+              "design/architecture-diagrams",
+              "design/wardley-mapping",
+              "design/hld-review",
+              "design/dld-review",
+              "design/adr"
+            ]
+          },
+          {
+            "group": "UK Government Compliance",
+            "pages": [
+              "compliance/service-standard",
+              "compliance/tcop",
+              "compliance/secure-by-design",
+              "compliance/ai-playbook",
+              "compliance/mod-security"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/customizing-templates",
+              "guides/sprint-planning",
+              "guides/traceability",
+              "guides/upgrading"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Command Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "commands/overview"
+            ]
+          },
+          {
+            "group": "Foundation Commands",
+            "pages": [
+              "commands/init",
+              "commands/start",
+              "commands/plan",
+              "commands/principles",
+              "commands/customize"
+            ]
+          },
+          {
+            "group": "Analysis & Planning",
+            "pages": [
+              "commands/stakeholders",
+              "commands/risk",
+              "commands/sobc",
+              "commands/platform-design",
+              "commands/roadmap",
+              "commands/strategy"
+            ]
+          },
+          {
+            "group": "Requirements & Data",
+            "pages": [
+              "commands/requirements",
+              "commands/data-model",
+              "commands/dpia",
+              "commands/datascout"
+            ]
+          },
+          {
+            "group": "Research & Strategy",
+            "pages": [
+              "commands/research",
+              "commands/aws-research",
+              "commands/azure-research",
+              "commands/wardley"
+            ]
+          },
+          {
+            "group": "Procurement Commands",
+            "pages": [
+              "commands/sow",
+              "commands/dos",
+              "commands/gcloud-search",
+              "commands/gcloud-clarify",
+              "commands/evaluate"
+            ]
+          },
+          {
+            "group": "Design & Architecture",
+            "pages": [
+              "commands/diagram",
+              "commands/dfd",
+              "commands/adr",
+              "commands/hld-review",
+              "commands/dld-review"
+            ]
+          },
+          {
+            "group": "Delivery & Operations",
+            "pages": [
+              "commands/backlog",
+              "commands/trello",
+              "commands/servicenow",
+              "commands/devops",
+              "commands/finops"
+            ]
+          },
+          {
+            "group": "Compliance & Security",
+            "pages": [
+              "commands/service-assessment",
+              "commands/tcop",
+              "commands/secure",
+              "commands/mod-secure",
+              "commands/ai-playbook",
+              "commands/atrs",
+              "commands/jsp-936",
+              "commands/conformance"
+            ]
+          },
+          {
+            "group": "Quality & Reporting",
+            "pages": [
+              "commands/traceability",
+              "commands/analyze",
+              "commands/story",
+              "commands/presentation",
+              "commands/pages"
+            ]
+          },
+          {
+            "group": "Advanced Commands",
+            "pages": [
+              "commands/data-mesh-contract",
+              "commands/template-builder"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Example Projects",
+            "pages": [
+              "examples/overview",
+              "examples/nhs-appointment",
+              "examples/hmrc-chatbot",
+              "examples/patent-system",
+              "examples/cabinet-office-genai"
+            ]
+          },
+          {
+            "group": "Use Cases",
+            "pages": [
+              "examples/cloud-migration",
+              "examples/platform-design",
+              "examples/vendor-selection",
+              "examples/security-compliance"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "54 AI-assisted slash commands for enterprise architecture governance",
+    "Structured workflow from principles → requirements → procurement → design review",
+    "UK Government compliance (GDS Service Standard, TCoP, NCSC CAF, MOD JSP 936)",
+    "Vendor RFP generation and Digital Marketplace procurement",
+    "Wardley Mapping for strategic technology positioning",
+    "Requirements traceability and gap analysis",
+    "Data modeling with GDPR/DPA 2018 compliance (DPIA)",
+    "HM Treasury frameworks (Orange Book risks, Green Book business case)",
+    "Sprint planning with GDS user stories",
+    "ServiceNow CMDB and service management design",
+    "Architecture diagrams (Mermaid, C4, DFD)",
+    "Template customization system"
+  ],
+  "publicApiSurface": [
+    "arckit init - Initialize new architecture governance project",
+    "arckit check - Verify required tools installed",
+    "/arckit.principles - Create architecture principles",
+    "/arckit.stakeholders - Analyze stakeholder drivers and goals",
+    "/arckit.risk - Create HM Treasury Orange Book risk register",
+    "/arckit.sobc - Create Green Book Strategic Outline Business Case",
+    "/arckit.requirements - Define comprehensive requirements (BR/FR/NFR/INT/DR)",
+    "/arckit.data-model - Create data model with ERD and GDPR compliance",
+    "/arckit.dpia - Generate Data Protection Impact Assessment",
+    "/arckit.research - Research technology with build vs buy analysis",
+    "/arckit.wardley - Create strategic Wardley Maps",
+    "/arckit.sow - Generate Statement of Work for vendor RFP",
+    "/arckit.dos - UK Digital Outcomes and Specialists procurement",
+    "/arckit.gcloud-search - Search G-Cloud services on Digital Marketplace",
+    "/arckit.evaluate - Vendor evaluation framework and scoring",
+    "/arckit.diagram - Generate architecture diagrams (Mermaid)",
+    "/arckit.hld-review - Review High-Level Design",
+    "/arckit.dld-review - Review Detailed Design",
+    "/arckit.adr - Document Architecture Decision Records",
+    "/arckit.backlog - Generate sprint backlog with GDS user stories",
+    "/arckit.traceability - Generate requirements traceability matrix",
+    "/arckit.service-assessment - GDS Service Standard assessment prep",
+    "/arckit.tcop - Technology Code of Practice compliance",
+    "/arckit.secure - NCSC Secure by Design assessment",
+    "/arckit.ai-playbook - UK Government AI Playbook compliance",
+    "/arckit.servicenow - ServiceNow CMDB and service design",
+    "/arckit.analyze - Comprehensive governance quality analysis",
+    "/arckit.story - Generate project story with timeline analysis",
+    "/arckit.presentation - Create MARP slide deck",
+    "/arckit.pages - Generate documentation website"
+  ]
+}
